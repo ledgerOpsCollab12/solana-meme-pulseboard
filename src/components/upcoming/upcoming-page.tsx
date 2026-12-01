@@ -31,8 +31,10 @@ export function UpcomingPage({ embedded = false }: { embedded?: boolean }) {
     const sections = Array.from(node.querySelectorAll<HTMLElement>("[data-flow-step]"));
     const update = () => { const threshold = window.innerHeight * .35; let selected = 0; sections.forEach((section,index) => { if(section.getBoundingClientRect().top <= threshold) selected = index; }); setActive(selected); };
     const observer = new IntersectionObserver(update, { rootMargin: "-15% 0px -55% 0px", threshold: 0 }); sections.forEach(section => observer.observe(section));
-    window.addEventListener("scroll",update,{passive:true}); update();
-    return () => { observer.disconnect(); window.removeEventListener("scroll",update); };
+    // One layout read per frame, not per scroll event.
+    let frame = 0; const schedule = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; update(); }); };
+    window.addEventListener("scroll",schedule,{passive:true}); update();
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); window.removeEventListener("scroll",schedule); };
   },[]);
   return <Wrapper ref={story} id={embedded ? "upcoming-features" : undefined} aria-label={embedded ? "Upcoming features" : undefined} className={`up-page${embedded ? " up-embedded" : ""}`}>{!embedded && <header className="content-header up-header"><Link to="/" className="content-brand"><Waves aria-hidden="true"/>WhaleWatch</Link><Button asChild variant="outline"><a href={PROGRAM_URL} target="_blank" rel="noopener noreferrer">Live tracker <ArrowUpRight/></a></Button></header>}
     <section className="up-hero"><span className="up-development"><i/>{embedded ? "UPCOMING FEATURES / IN DEVELOPMENT" : "IN DEVELOPMENT"}</span><Heading>From “who's winning”<br/>to “who you can<br className="up-mobile-break"/> actually follow.”</Heading><p>Leaderboards show you who made money. They don't tell you who will keep making it. We're building the tools that do.</p><Button variant="ghost" className="up-scroll-cue" onClick={() => story.current?.querySelector(".up-why")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"})}>Scroll to see how <ArrowDown/></Button></section>

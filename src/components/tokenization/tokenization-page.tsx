@@ -39,8 +39,11 @@ export function TokenizationPage() {
       pillars.forEach((pillar, i) => { const node = document.getElementById(pillar.id); if (node && node.getBoundingClientRect().top <= window.innerHeight * .35) index = i; });
       setActive(index);
     };
-    window.addEventListener("scroll", update, { passive: true }); update();
-    return () => window.removeEventListener("scroll", update);
+    // One layout read per frame, not per scroll event.
+    let frame = 0;
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; update(); }); };
+    window.addEventListener("scroll", schedule, { passive: true }); update();
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", schedule); };
   }, []);
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   const results = tokenizationEconomics();
