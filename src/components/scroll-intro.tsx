@@ -29,39 +29,58 @@ export function ScrollIntro() {
     const started = performance.now();
     let furthestProgress = 0;
     let previousScroll = window.scrollY;
-    const update = () => {
-      const opening = getOpeningProgress(performance.now() - started, motion.matches);
-      section.style.setProperty("--opening-shift", `${opening.shift}svh`);
-      section.style.setProperty("--opening-blur", `${opening.blur}px`);
-      section.style.setProperty("--opening-scene", `${opening.scene}`);
-      journey?.style.setProperty("--opening-scene", `${opening.scene}`);
-      const height = section.querySelector<HTMLElement>(".holo-sticky")?.offsetHeight ?? window.innerHeight;
+    const scene = section.querySelector<HTMLElement>(".holo-sticky");
+    const slot = section.querySelector<HTMLElement>(".intro-cta-slot");
+    const product = section.querySelector<HTMLElement>(".holo-product");
+    const title = section.querySelector<HTMLElement>(".intro-title-layer");
+    const iface = section.querySelector<HTMLElement>(".integrated-interface");
+    // Layout is measured only on resize; scroll frames then do pure arithmetic and style writes,
+    // which avoids forced reflows (layout thrashing) on every scroll event.
+    let layout = { top: 0, distance: 1, start: 0, end: 0 };
+    let stale = true;
+    const measure = () => {
+      const height = scene?.offsetHeight ?? window.innerHeight;
       const top = section.getBoundingClientRect().top + window.scrollY;
-      const distance = section.offsetHeight - height;
-       const state = getForwardIntroProgress(motion.matches ? distance : window.scrollY - top, distance, furthestProgress, previousScroll - top);
-       previousScroll = window.scrollY;
-       furthestProgress = state.progress;
-       const focus = getProductFocus(state.progress);
-       section.style.setProperty("--product-focus", `${focus.focus}`);
-        section.querySelector(".integrated-interface")?.setAttribute("data-presentation-ready", String(motion.matches || state.content >= 0.5));
       const start = Math.min(window.innerHeight * 0.73, window.innerHeight - button.offsetHeight - 32);
-      const slot = section.querySelector<HTMLElement>(".intro-cta-slot");
-      const scene = section.querySelector<HTMLElement>(".holo-sticky");
-       const end = slot && scene ? slot.getBoundingClientRect().top - scene.getBoundingClientRect().top : start;
-      button.style.setProperty("--cta-y", `${start + (end - start) * state.cta}px`);
-      section.style.setProperty("--intro-opacity", `${state.titleOpacity}`);
-      section.style.setProperty("--intro-scale", `${1 + state.progress * 0.06}`);
-      section.style.setProperty("--title-blur", `${state.titleBlur}px`);
-      section.style.setProperty("--product-blur", `${state.productBlur}px`);
-      section.style.setProperty("--shell-opacity", `${state.shell}`);
-      section.style.setProperty("--content-opacity", `${state.content}`);
-      section.style.setProperty("--facts-opacity", `${state.facts}`);
-      section.style.setProperty("--cta-reveal", `${state.shell}`);
-      section.style.setProperty("--window-scale", `${0.93 + state.shell * 0.07}`);
-      const product = section.querySelector<HTMLElement>(".holo-product");
-       if (product) product.inert = !motion.matches && state.content < 0.5;
-      const title = section.querySelector<HTMLElement>(".intro-title-layer");
-      if (title) title.inert = !motion.matches && state.titleOpacity === 0;
+      const end = slot && scene && slot.offsetParent ? slot.offsetTop : start;
+      layout = { top, distance: section.offsetHeight - height, start, end };
+      stale = false;
+    };
+    const written = new Map<string, string>();
+    const write = (target: HTMLElement, name: string, value: string) => {
+      const key = (target === section ? "s" : target === button ? "b" : "j") + name;
+      if (written.get(key) === value) return;
+      written.set(key, value);
+      target.style.setProperty(name, value);
+    };
+    const round = (value: number) => Math.round(value * 1000) / 1000;
+    const update = () => {
+      if (stale) measure();
+      const opening = getOpeningProgress(performance.now() - started, motion.matches);
+      write(section, "--opening-shift", `${round(opening.shift)}svh`);
+      write(section, "--opening-blur", `${round(opening.blur)}px`);
+      write(section, "--opening-scene", `${round(opening.scene)}`);
+      if (journey) write(journey, "--opening-scene", `${round(opening.scene)}`);
+      const { top, distance, start, end } = layout;
+      const state = getForwardIntroProgress(motion.matches ? distance : window.scrollY - top, distance, furthestProgress, previousScroll - top);
+      previousScroll = window.scrollY;
+      furthestProgress = state.progress;
+      const focus = getProductFocus(state.progress);
+      write(section, "--product-focus", `${round(focus.focus)}`);
+      const ready = String(motion.matches || state.content >= 0.5);
+      if (iface && iface.dataset["presentationReady"] !== ready) iface.dataset["presentationReady"] = ready;
+      write(button, "--cta-y", `${Math.round(start + (end - start) * state.cta)}px`);
+      write(section, "--intro-opacity", `${round(state.titleOpacity)}`);
+      write(section, "--intro-scale", `${round(1 + state.progress * 0.06)}`);
+      write(section, "--shell-opacity", `${round(state.shell)}`);
+      write(section, "--content-opacity", `${round(state.content)}`);
+      write(section, "--facts-opacity", `${round(state.facts)}`);
+      write(section, "--cta-reveal", `${round(state.shell)}`);
+      write(section, "--window-scale", `${round(0.93 + state.shell * 0.07)}`);
+      const productInert = !motion.matches && state.content < 0.5;
+      if (product && product.inert !== productInert) product.inert = productInert;
+      const titleInert = !motion.matches && state.titleOpacity === 0;
+      if (title && title.inert !== titleInert) title.inert = titleInert;
       return !opening.done;
     };
     const driver = createIntroAnimationDriver(update, {
@@ -70,14 +89,20 @@ export function ScrollIntro() {
     });
     const refresh = () => driver.refresh();
     const visible = () => { if (!document.hidden) refresh(); };
-    const observer = new ResizeObserver(refresh);
+    let resizeFrame = 0;
+    // Deferring resize work to the next frame prevents ResizeObserver feedback loops.
+    const remeasure = () => {
+      stale = true;
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(refresh);
+    };
+    const observer = new ResizeObserver(remeasure);
     observer.observe(section);
-    const scene = section.querySelector<HTMLElement>(".holo-sticky");
     if (scene) observer.observe(scene);
     refresh();
     window.addEventListener("scroll", refresh, { passive: true });
-    window.addEventListener("resize", refresh);
-    window.addEventListener("pageshow", refresh);
+    window.addEventListener("resize", remeasure);
+    window.addEventListener("pageshow", remeasure);
     window.addEventListener("focus", refresh);
     document.addEventListener("visibilitychange", visible);
     motion.addEventListener("change", refresh);
@@ -86,8 +111,9 @@ export function ScrollIntro() {
       journey?.removeAttribute("data-intro-live");
       observer.disconnect();
       window.removeEventListener("scroll", refresh);
-      window.removeEventListener("resize", refresh);
-      window.removeEventListener("pageshow", refresh);
+      window.removeEventListener("resize", remeasure);
+      cancelAnimationFrame(resizeFrame);
+      window.removeEventListener("pageshow", remeasure);
       window.removeEventListener("focus", refresh);
       document.removeEventListener("visibilitychange", visible);
       motion.removeEventListener("change", refresh);

@@ -1724,3 +1724,12 @@ body { overflow-x: clip; }
 .horizon-journey .marquee { padding-block: 22px; }
 .marquee[data-assembled="false"] .marquee-item img { opacity: 0; }
 .marquee[data-assembled="false"] .marquee-track { animation-play-state: paused; }
+
+/* Scroll performance: animated blur on full-screen layers (and backdrop blur over the video)
+   forces a full repaint every frame, which stutters and can blank the screen in Firefox/Safari.
+   The scroll reveal now relies on opacity and transform only, which stay on the compositor. */
+.panoramic-intro .intro-title-layer { will-change: opacity, transform; }
+.horizon-intro .intro-title-layer { filter: blur(var(--opening-blur, 0px)); }
+.panoramic-intro .holo-product { filter: none; will-change: opacity; }
+.optical-product-intro .optical-composition .holo-copy::before { backdrop-filter: none; }
+.horizon-backdrop .signal-network { will-change: opacity; }

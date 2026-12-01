@@ -10,7 +10,12 @@ export function SignalNetwork() {
     if (!element || !context) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const tokens = getComputedStyle(document.documentElement);
-    const color = (name: string) => tokens.getPropertyValue(name).trim();
+    // Read theme colours once: getComputedStyle reads inside the frame loop force style recalculation.
+    const palette = new Map<string, string>();
+    const color = (name: string) => { let value = palette.get(name); if (value === undefined) { value = tokens.getPropertyValue(name).trim(); palette.set(name, value); } return value; };
+    // The perspective lanes never move, so they are drawn once per resize onto a cached layer.
+    const lanesLayer = document.createElement("canvas");
+    let ratio = 1;
     let width = 0;
     let height = 0;
     let frame = 0;
@@ -30,28 +35,21 @@ export function SignalNetwork() {
       return { x: width * .5 + lane * width * .64 * perspective, y: height * .55 + perspective * height * .65 };
     };
     const render = (stamp: number) => {
+      frame = 0;
       context.clearRect(0, 0, width, height);
       const time = motion.matches ? 0 : stamp / 1000;
-      const assembly = getProtocolAssembly(strip?.getBoundingClientRect().top ?? height * 2, height, motion.matches);
-      strip?.style.setProperty("--protocol-assembly", `${assembly}`);
-      if (strip) strip.dataset['assembled'] = String(assembly === 1);
-      // The canvas stays transparent: blue is confined to the perspective lanes.
-      const road = context.createLinearGradient(0, height * .55, 0, height);
-      road.addColorStop(0, "transparent");
-      road.addColorStop(.55, color("--horizon-line"));
-      road.addColorStop(1, color("--horizon-road-glow"));
+      // One batch of layout reads per frame, before any drawing or style writes.
+      const stripTop = strip?.getBoundingClientRect().top ?? height * 2;
+      const bounds = element.getBoundingClientRect();
+      const targetRects = targets ? Array.from(targets, (target) => target.getBoundingClientRect()) : [];
+      const assembly = getProtocolAssembly(stripTop, height, motion.matches);
+      if (strip && assembly !== lastAssembly) {
+        lastAssembly = assembly;
+        strip.style.setProperty("--protocol-assembly", `${assembly}`);
+        strip.dataset['assembled'] = String(assembly === 1);
+      }
+      if (lanesLayer.width) context.drawImage(lanesLayer, 0, 0, width, height);
       lanes.forEach((lane, i) => {
-        context.lineWidth = .7;
-        context.strokeStyle = road;
-        context.shadowColor = color("--horizon-road-glow");
-        context.shadowBlur = 5;
-        context.beginPath();
-        for (let step = 0; step <= 40; step++) {
-          const point = project(lane, .06 + step / 40 * .94);
-          if (step === 0) context.moveTo(point.x, point.y); else context.lineTo(point.x, point.y);
-        }
-        context.stroke();
-        context.shadowBlur = 0;
         for (let signal = 0; signal < 2; signal++) {
           const depth = .09 + ((time * .045 + i * .137 + signal * .5) % .91);
           const point = project(lane, depth);
@@ -78,8 +76,7 @@ export function SignalNetwork() {
         const ride = Math.min(1, assembly / .6);
         const depth = cycle + (1 - cycle) * ride * ride * (3 - 2 * ride);
         const origin = project(lane, depth);
-        const target = targets?.[i]?.getBoundingClientRect();
-        const bounds = element.getBoundingClientRect();
+        const target = targetRects[i];
         const lift = Math.max(0, (assembly - .35) / .65);
         const blend = lift * lift * (3 - 2 * lift);
         const point = target ? {
@@ -99,30 +96,58 @@ export function SignalNetwork() {
       context.globalAlpha = 1;
       if (!motion.matches && visible && !document.hidden) frame = requestAnimationFrame(render);
     };
+    let lastAssembly = -1;
+    // Scroll only needs a frame when the loop is idle (reduced motion); never draw inside the event itself.
     const restart = () => {
-      cancelAnimationFrame(frame);
-      if (visible && !document.hidden) render(performance.now());
+      if (frame || !visible || document.hidden) return;
+      frame = requestAnimationFrame(render);
+    };
+    const drawLanes = () => {
+      lanesLayer.width = width * ratio; lanesLayer.height = height * ratio;
+      const layer = lanesLayer.getContext("2d");
+      if (!layer) return;
+      layer.setTransform(ratio, 0, 0, ratio, 0, 0);
+      // The canvas stays transparent: blue is confined to the perspective lanes.
+      const road = layer.createLinearGradient(0, height * .55, 0, height);
+      road.addColorStop(0, "transparent");
+      road.addColorStop(.55, color("--horizon-line"));
+      road.addColorStop(1, color("--horizon-road-glow"));
+      layer.lineWidth = .7;
+      layer.strokeStyle = road;
+      layer.shadowColor = color("--horizon-road-glow");
+      layer.shadowBlur = 5;
+      lanes.forEach((lane) => {
+        layer.beginPath();
+        for (let step = 0; step <= 40; step++) {
+          const point = project(lane, .06 + step / 40 * .94);
+          if (step === 0) layer.moveTo(point.x, point.y); else layer.lineTo(point.x, point.y);
+        }
+        layer.stroke();
+      });
     };
     const resize = () => {
       width = element.clientWidth; height = element.clientHeight;
-      const ratio = Math.min(window.devicePixelRatio, 2);
+      ratio = Math.min(window.devicePixelRatio, 2);
       element.width = width * ratio; element.height = height * ratio;
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      drawLanes();
+      cancelAnimationFrame(frame); frame = 0;
       restart();
     };
-    const observer = new IntersectionObserver(([entry]) => { visible = entry?.isIntersecting ?? false; restart(); });
+    const observer = new IntersectionObserver(([entry]) => { visible = entry?.isIntersecting ?? false; if (!visible) { cancelAnimationFrame(frame); frame = 0; } restart(); });
     observer.observe(element);
     resize();
     window.addEventListener("resize", resize);
     window.addEventListener("scroll", restart, { passive: true });
-    document.addEventListener("visibilitychange", restart);
+    const onVisibility = () => { if (document.hidden) { cancelAnimationFrame(frame); frame = 0; } restart(); };
+    document.addEventListener("visibilitychange", onVisibility);
     motion.addEventListener("change", restart);
     return () => {
       cancelAnimationFrame(frame); observer.disconnect();
       logos.forEach((image) => { image.onload = null; });
       window.removeEventListener("resize", resize);
       window.removeEventListener("scroll", restart);
-      document.removeEventListener("visibilitychange", restart);
+      document.removeEventListener("visibilitychange", onVisibility);
       motion.removeEventListener("change", restart);
     };
   }, []);

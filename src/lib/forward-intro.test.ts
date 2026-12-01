@@ -19,3 +19,12 @@ describe("opening scroll presentation", () => {
     expect(getForwardIntroProgress(100, 1000, 1, 160)).toMatchObject({ progress: 0, titleOpacity: 1 });
   });
 });
+
+describe("returning upward through the opening", () => {
+  it("keeps the final presentation until the top 30% of the scene", () => {
+    expect(getForwardIntroProgress(320, 1000, 1, 380).progress).toBe(1);
+  });
+  it("shows the title again inside the top 30% without replaying the reveal", () => {
+    expect(getForwardIntroProgress(290, 1000, 1, 350)).toMatchObject({ progress: 0, titleOpacity: 1, shell: 0 });
+  });
+});
