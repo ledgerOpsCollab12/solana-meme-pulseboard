@@ -23,6 +23,7 @@ export type Database = {
           name: string
           wants_meeting: boolean | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -49,6 +50,7 @@ export type Database = {
           message: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -73,6 +75,7 @@ export type Database = {
           message: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
