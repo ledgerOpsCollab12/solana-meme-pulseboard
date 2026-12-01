@@ -1,9 +1,18 @@
 import { getIntroProgress } from "./intro-progress";
 
-/** Finish the reveal before the sticky release; upward return shows the final view immediately. */
+/** Short hold before the reveal starts and a short hold at full size before release. */
+export const INTRO_START_HOLD = 0.15;
+export const INTRO_END_HOLD = 0.2;
+
+/**
+ * Forward scroll plays the reveal. Upward scroll never animates in reverse: it snaps to the
+ * opening title near the top and to the final presentation everywhere else.
+ */
 export function getForwardIntroProgress(scroll: number, distance: number, previous = 0, previousScroll = scroll) {
   const safeDistance = Math.max(1, distance);
-  const next = getIntroProgress(scroll, safeDistance * 0.75);
-  const returning = scroll < previousScroll - 1 && previous > 0;
-  return getIntroProgress((returning ? 1 : Math.max(previous, next.progress)) * safeDistance, safeDistance);
+  const span = 1 - INTRO_START_HOLD - INTRO_END_HOLD;
+  const raw = Math.min(1, Math.max(0, (scroll / safeDistance - INTRO_START_HOLD) / span));
+  const returning = scroll < previousScroll - 1;
+  const target = returning ? (scroll <= safeDistance * INTRO_START_HOLD ? 0 : previous > 0 ? 1 : 0) : Math.max(previous, raw);
+  return getIntroProgress(target * safeDistance, safeDistance);
 }

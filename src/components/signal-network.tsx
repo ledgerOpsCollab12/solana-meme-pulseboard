@@ -73,16 +73,22 @@ export function SignalNetwork() {
       logos.forEach((image, i) => {
         if (!image.complete || !image.naturalWidth) return;
         const lane = [-1.25, .85, -.5, 1.5, -.95, .35, 1.1, -.7, .6, -1.6, .2, 1.7][i] ?? 0;
-        const depth = .09 + ((time * .045 + i * .137) % .91);
+        const cycle = .09 + ((time * .045 + i * .137) % .91);
+        // While assembling, each mark keeps riding out of its lane toward the viewer, then lifts into its slot.
+        const ride = Math.min(1, assembly / .6);
+        const depth = cycle + (1 - cycle) * ride * ride * (3 - 2 * ride);
         const origin = project(lane, depth);
         const target = targets?.[i]?.getBoundingClientRect();
         const bounds = element.getBoundingClientRect();
+        const lift = Math.max(0, (assembly - .35) / .65);
+        const blend = lift * lift * (3 - 2 * lift);
         const point = target ? {
-          x: origin.x + (target.left + target.width / 2 - bounds.left - origin.x) * assembly,
-          y: origin.y + (target.top + target.height / 2 - bounds.top - origin.y) * assembly,
+          x: origin.x + (target.left + target.width / 2 - bounds.left - origin.x) * blend,
+          y: origin.y + (target.top + target.height / 2 - bounds.top - origin.y) * blend,
         } : origin;
-        const size = (8 + depth * depth * 38) * (1 - assembly) + 40 * assembly;
-        context.globalAlpha = Math.min(1, depth * 1.2 + assembly) * (1 - Math.max(0, (assembly - .9) * 10));
+        const finalSize = target?.width || 40;
+        const size = (12 + depth * depth * 44) * (1 - blend) + finalSize * blend;
+        context.globalAlpha = Math.min(1, depth * 1.2 + assembly) * (assembly === 1 ? 0 : 1);
         context.save();
         context.beginPath();
         context.roundRect(point.x - size / 2, point.y - size / 2, size, size, size * .2);

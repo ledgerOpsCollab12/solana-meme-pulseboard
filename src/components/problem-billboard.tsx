@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { getBillboardStage } from "@/lib/billboard-progress";
+import { getBillboardOffset, getBillboardStage } from "@/lib/billboard-progress";
 
 type Problem = {
   n: string;
@@ -44,7 +44,7 @@ export function ProblemBillboard({ problems }: { problems: Problem[] }) {
     const element = section.current;
     const scene = element?.querySelector<HTMLElement>(".pb-scene");
     if (!element || !scene) return;
-    window.scrollTo({ top: window.scrollY + element.getBoundingClientRect().top - navHeight() + (element.offsetHeight - scene.offsetHeight) * stage / Math.max(1, problems.length - 1) + 1, behavior: reduced ? "instant" : "smooth" });
+    window.scrollTo({ top: window.scrollY + element.getBoundingClientRect().top - navHeight() + getBillboardOffset(stage, element.offsetHeight - scene.offsetHeight, problems.length), behavior: reduced ? "instant" : "smooth" });
   };
 
   const current = problems[active] ?? problems[0];

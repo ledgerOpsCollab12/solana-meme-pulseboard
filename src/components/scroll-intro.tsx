@@ -135,12 +135,6 @@ export function ScrollIntro() {
         </div>
       </section>
       <div className="intro-evidence">
-        <div className="ef-facts intro-facts">
-          <div><strong>100%</strong><span>Data coverage</span></div>
-          <div><strong>Livestream</strong><span>From Solana blockchain</span></div>
-          <div><strong>12 AMMs</strong><span>Pump.fun → Orca</span></div>
-          <div><strong>$0</strong><span>Free access</span></div>
-        </div>
         <ProtocolMarquee />
       </div>
       </div>
