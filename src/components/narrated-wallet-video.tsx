@@ -10,7 +10,7 @@ export function NarratedWalletVideo({ recording }: { recording: Recording }) {
   const video = useRef<HTMLVideoElement>(null);
   const manualPause = useRef(false);
   const [paused, setPaused] = useState(true);
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(false);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
 
@@ -29,7 +29,8 @@ export function NarratedWalletVideo({ recording }: { recording: Recording }) {
       const parent = element.closest(".integrated-interface");
       const ready = parent?.getAttribute("data-presentation-ready") === "true";
       if (shouldPlayRecordedVideo({ ready, visible, hidden: document.hidden, reducedMotion: media.matches, userPaused: manualPause.current, ended: player.ended })) {
-        void player.play().catch(() => setPaused(true));
+        // Try with sound first; browsers that block audible autoplay fall back to muted playback.
+        void player.play().catch(() => { player.muted = true; return player.play(); }).catch(() => setPaused(true));
       } else player.pause();
     };
     const observer = new IntersectionObserver(entries => {
@@ -42,11 +43,17 @@ export function NarratedWalletVideo({ recording }: { recording: Recording }) {
     if (parent) mutation.observe(parent, { attributes: true, attributeFilter: ["data-presentation-ready"] });
     document.addEventListener("visibilitychange", refresh);
     media.addEventListener("change", refresh);
+    // If the browser forced muted autoplay, turn the narration on at the visitor's first interaction.
+    const unmute = (event: Event) => { if (player.muted && !element.contains(event.target as Node)) player.muted = false; };
+    window.addEventListener("pointerdown", unmute, { once: true, capture: true });
+    window.addEventListener("keydown", unmute, { once: true, capture: true });
     refresh();
     return () => {
       observer.disconnect(); mutation.disconnect();
       document.removeEventListener("visibilitychange", refresh);
       media.removeEventListener("change", refresh);
+      window.removeEventListener("pointerdown", unmute, true);
+      window.removeEventListener("keydown", unmute, true);
       player.pause();
       element.closest(".holo-sticky")?.querySelector(".persistent-live-dock")?.removeAttribute("data-tour-complete");
     };
@@ -76,7 +83,7 @@ export function NarratedWalletVideo({ recording }: { recording: Recording }) {
     player.muted = !player.muted; setMuted(player.muted);
   };
   return <div ref={host} className="narrated-wallet-video">
-    <video ref={video} className="narrated-wallet-recording" autoPlay muted playsInline preload="auto" poster={recording.poster}
+    <video ref={video} className="narrated-wallet-recording" autoPlay playsInline preload="auto" poster={recording.poster}
       aria-label="WhaleWatch narrated wallet analysis recording" onTimeUpdate={updateTime}
       onLoadedMetadata={() => {
         const player = video.current;

@@ -6,7 +6,7 @@ export const WALLET_TOOLS = [
 ] as const;
 
 /** Share of the scroll held on the fourth tool before releasing into the next section. */
-export const TOOL_END_HOLD = 0.15;
+export const TOOL_END_HOLD = 0.22;
 
 /** Three scroll transitions, then a short hold on the fourth tool. */
 export function getToolJourneyPhase(scroll: number, distance: number) {

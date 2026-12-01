@@ -1,5 +1,5 @@
 /** Share of the scroll reserved on the last slide so it does not release instantly. */
-export const BILLBOARD_END_HOLD = 0.15;
+export const BILLBOARD_END_HOLD = 0.22;
 
 export function getBillboardStage(scroll: number, distance: number, count = 4) {
   const active = Math.max(1, distance) * (1 - BILLBOARD_END_HOLD);

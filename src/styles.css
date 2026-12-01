@@ -523,7 +523,7 @@ body { overflow-x: clip; }
 .intro-evidence { padding-bottom: 28px; }
 .intro-evidence .marquee { margin-top: 0; border-top: 0; }
 
-.problem-billboard { position: relative; height: 470svh; --billboard-stage: 0; }
+.problem-billboard { position: relative; height: 600svh; --billboard-stage: 0; }
 .billboard-scene { position: sticky; top: 0; height: 100svh; min-height: 660px; padding: 62px 0 32px; }
 .billboard-heading { width: 44%; max-width: 620px; }
 .billboard-heading h2 { margin-top: 22px; font-size: 3rem; line-height: 1.08; letter-spacing: 0; }
@@ -1487,7 +1487,7 @@ body { overflow-x: clip; }
 /* Approved continuous tools: measured clearance keeps the existing menu above the stage. */
 .original-cta-position { max-width:1200px; margin:0 auto; padding:28px 0 48px; }
 .ed-home-story .ef-strip h3 { letter-spacing:0; }
-.tool-journey { height:500svh; position:relative; border-top:1px solid var(--border); margin-inline:40px; }
+.tool-journey { height:600svh; position:relative; border-top:1px solid var(--border); margin-inline:40px; }
 .tool-scene { position:sticky; top:var(--site-nav-height,100px); height:calc(100svh - var(--site-nav-height,100px)); min-height:620px; display:flex; flex-direction:column; padding:24px 0 12px; background:var(--background); }
 .tool-opening { flex:1; display:flex; flex-direction:column; justify-content:center; }
 .tool-opening h2 { font-size:72px; line-height:1.14; margin:32px 0; }
