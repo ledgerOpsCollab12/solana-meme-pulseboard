@@ -4,30 +4,44 @@ import { getProtocolAssembly, PROTOCOLS } from "@/lib/protocol-assembly";
 // Perspective signal landscape: illustrative only, with no market-data requests.
 export function SignalNetwork() {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const lanesCanvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const element = canvas.current;
     const context = element?.getContext("2d");
-    if (!element || !context) return;
+    const lanesLayer = lanesCanvas.current;
+    if (!element || !context || !lanesLayer) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const tokens = getComputedStyle(document.documentElement);
     // Read theme colours once: getComputedStyle reads inside the frame loop force style recalculation.
     const palette = new Map<string, string>();
     const color = (name: string) => { let value = palette.get(name); if (value === undefined) { value = tokens.getPropertyValue(name).trim(); palette.set(name, value); } return value; };
-    // The perspective lanes never move, so they are drawn once per resize onto a cached layer.
-    const lanesLayer = document.createElement("canvas");
+    // The perspective lanes never move: they live on their own canvas, drawn once per resize,
+    // so each animation frame only paints the small moving signals.
     let ratio = 1;
+    let lastDraw = -Infinity;
     let width = 0;
     let height = 0;
+    // Every lane and signal lies below 55% of the backdrop, so the animated canvas only covers
+    // that band: about a third of the pixels to paint and upload each frame.
+    let offset = 0;
     let frame = 0;
     let visible = true;
     const lanes = Array.from({ length: 35 }, (_, i) => (i - 17) / 9);
     const journey = element.closest<HTMLElement>(".horizon-journey");
     const strip = journey?.querySelector<HTMLElement>(".marquee");
     const targets = strip?.querySelectorAll<HTMLImageElement>(".marquee-item img");
-    const logos = PROTOCOLS.map(([, name]) => {
+    // Logos are pre-clipped into rounded sprites once, instead of clipping every frame.
+    const sprites: (HTMLCanvasElement | null)[] = PROTOCOLS.map(() => null);
+    const logos = PROTOCOLS.map(([, name], i) => {
       const image = new Image();
       image.src = `/protocols/${name}.png`;
-      image.onload = () => restart();
+      image.onload = () => {
+        const sprite = document.createElement("canvas");
+        sprite.width = sprite.height = 96;
+        const paint = sprite.getContext("2d");
+        if (paint) { paint.beginPath(); paint.roundRect(0, 0, 96, 96, 19); paint.clip(); paint.drawImage(image, 0, 0, 96, 96); sprites[i] = sprite; }
+        restart();
+      };
       return image;
     });
     const project = (lane: number, depth: number) => {
@@ -36,19 +50,26 @@ export function SignalNetwork() {
     };
     const render = (stamp: number) => {
       frame = 0;
-      context.clearRect(0, 0, width, height);
+      // Signals drift slowly, so ~30 frames per second looks identical and halves the paint work.
+      if (!motion.matches && stamp - lastDraw < 30) { schedule(); return; }
+      lastDraw = stamp;
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.clearRect(0, 0, element.width, element.height);
+      context.setTransform(ratio, 0, 0, ratio, 0, -offset * ratio);
       const time = motion.matches ? 0 : stamp / 1000;
       // One batch of layout reads per frame, before any drawing or style writes.
       const stripTop = strip?.getBoundingClientRect().top ?? height * 2;
-      const bounds = element.getBoundingClientRect();
-      const targetRects = targets ? Array.from(targets, (target) => target.getBoundingClientRect()) : [];
-      const assembly = getProtocolAssembly(stripTop, height, motion.matches);
+      // Assembly only moves forward: scrolling back up keeps the strip complete (no reverse flight).
+      const measured = getProtocolAssembly(stripTop, height, motion.matches);
+      const assembly = window.scrollY < height * 0.25 ? measured : Math.max(measured, lastAssembly);
+      const assembling = assembly > 0 && assembly < 1;
+      const bounds = assembling ? lanesLayer.getBoundingClientRect() : null;
+      const targetRects = assembling && targets ? Array.from(targets, (target) => target.getBoundingClientRect()) : [];
       if (strip && assembly !== lastAssembly) {
         lastAssembly = assembly;
         strip.style.setProperty("--protocol-assembly", `${assembly}`);
         strip.dataset['assembled'] = String(assembly === 1);
       }
-      if (lanesLayer.width) context.drawImage(lanesLayer, 0, 0, width, height);
       lanes.forEach((lane, i) => {
         for (let signal = 0; signal < 2; signal++) {
           const depth = .09 + ((time * .045 + i * .137 + signal * .5) % .91);
@@ -68,8 +89,9 @@ export function SignalNetwork() {
         }
       });
       // Protocol marks share the signals' depth velocity and perspective.
-      logos.forEach((image, i) => {
-        if (!image.complete || !image.naturalWidth) return;
+      if (assembly < 1) logos.forEach((_, i) => {
+        const image = sprites[i];
+        if (!image) return;
         const lane = [-1.25, .85, -.5, 1.5, -.95, .35, 1.1, -.7, .6, -1.6, .2, 1.7][i] ?? 0;
         const cycle = .09 + ((time * .045 + i * .137) % .91);
         // While assembling, each mark keeps riding out of its lane toward the viewer, then lifts into its slot.
@@ -79,23 +101,19 @@ export function SignalNetwork() {
         const target = targetRects[i];
         const lift = Math.max(0, (assembly - .35) / .65);
         const blend = lift * lift * (3 - 2 * lift);
-        const point = target ? {
+        const point = target && bounds ? {
           x: origin.x + (target.left + target.width / 2 - bounds.left - origin.x) * blend,
           y: origin.y + (target.top + target.height / 2 - bounds.top - origin.y) * blend,
         } : origin;
         const finalSize = target?.width || 40;
         const size = (12 + depth * depth * 44) * (1 - blend) + finalSize * blend;
-        context.globalAlpha = Math.min(1, depth * 1.2 + assembly) * (assembly === 1 ? 0 : 1);
-        context.save();
-        context.beginPath();
-        context.roundRect(point.x - size / 2, point.y - size / 2, size, size, size * .2);
-        context.clip();
+        context.globalAlpha = Math.min(1, depth * 1.2 + assembly);
         context.drawImage(image, point.x - size / 2, point.y - size / 2, size, size);
-        context.restore();
       });
       context.globalAlpha = 1;
-      if (!motion.matches && visible && !document.hidden) frame = requestAnimationFrame(render);
+      if (!motion.matches) schedule();
     };
+    const schedule = () => { if (!frame && visible && !document.hidden) frame = requestAnimationFrame(render); };
     let lastAssembly = -1;
     // Scroll only needs a frame when the loop is idle (reduced motion); never draw inside the event itself.
     const restart = () => {
@@ -103,10 +121,11 @@ export function SignalNetwork() {
       frame = requestAnimationFrame(render);
     };
     const drawLanes = () => {
-      lanesLayer.width = width * ratio; lanesLayer.height = height * ratio;
+      const lanesRatio = Math.min(window.devicePixelRatio, 2);
+      lanesLayer.width = width * lanesRatio; lanesLayer.height = height * lanesRatio;
       const layer = lanesLayer.getContext("2d");
       if (!layer) return;
-      layer.setTransform(ratio, 0, 0, ratio, 0, 0);
+      layer.setTransform(lanesRatio, 0, 0, lanesRatio, 0, 0);
       // The canvas stays transparent: blue is confined to the perspective lanes.
       const road = layer.createLinearGradient(0, height * .55, 0, height);
       road.addColorStop(0, "transparent");
@@ -126,12 +145,13 @@ export function SignalNetwork() {
       });
     };
     const resize = () => {
-      width = element.clientWidth; height = element.clientHeight;
-      ratio = Math.min(window.devicePixelRatio, 2);
-      element.width = width * ratio; element.height = height * ratio;
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      width = lanesLayer.clientWidth; height = lanesLayer.clientHeight;
+      offset = height - element.clientHeight;
+      // The moving signals are tiny and soft, so they do not need full Retina resolution.
+      ratio = Math.min(window.devicePixelRatio, 1.25);
+      element.width = width * ratio; element.height = element.clientHeight * ratio;
       drawLanes();
-      cancelAnimationFrame(frame); frame = 0;
+      cancelAnimationFrame(frame); frame = 0; lastDraw = -Infinity;
       restart();
     };
     const observer = new IntersectionObserver(([entry]) => { visible = entry?.isIntersecting ?? false; if (!visible) { cancelAnimationFrame(frame); frame = 0; } restart(); });
@@ -151,5 +171,8 @@ export function SignalNetwork() {
       motion.removeEventListener("change", restart);
     };
   }, []);
-  return <canvas ref={canvas} className="signal-network" aria-hidden="true" />;
+  return <>
+    <canvas ref={lanesCanvas} className="signal-network signal-lanes" aria-hidden="true" />
+    <canvas ref={canvas} className="signal-network signal-motion" aria-hidden="true" />
+  </>;
 }

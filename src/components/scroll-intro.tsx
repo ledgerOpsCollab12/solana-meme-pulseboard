@@ -8,7 +8,8 @@ const NARRATED_RECORDING = {
   poster: "/__l5e/assets-v1/0aa1d116-3afc-4fcf-982d-c62512a29970/wallet-tour-dynamic-v3-poster.jpg",
   endingStart: 54.97,
 } as const;
-import { getForwardIntroProgress } from "@/lib/forward-intro";
+import { createIntroScrollState, stepIntroScroll, type IntroScrollState } from "@/lib/forward-intro";
+import { getFocusedVideoTransform, type VideoFocusGeometry } from "@/lib/video-focus";
 import { SignalNetwork } from "@/components/signal-network";
 import { ProtocolMarquee } from "@/components/protocol-marquee";
 import { getOpeningProgress } from "@/lib/opening-progress";
@@ -27,8 +28,7 @@ export function ScrollIntro() {
     const journey = section.closest<HTMLElement>(".horizon-journey");
     journey?.setAttribute("data-intro-live", "true");
     const started = performance.now();
-    let furthestProgress = 0;
-    let previousScroll = window.scrollY;
+    let scrollState: IntroScrollState | null = null;
     const scene = section.querySelector<HTMLElement>(".holo-sticky");
     const slot = section.querySelector<HTMLElement>(".intro-cta-slot");
     const product = section.querySelector<HTMLElement>(".holo-product");
@@ -36,14 +36,26 @@ export function ScrollIntro() {
     const iface = section.querySelector<HTMLElement>(".integrated-interface");
     // Layout is measured only on resize; scroll frames then do pure arithmetic and style writes,
     // which avoids forced reflows (layout thrashing) on every scroll event.
-    let layout = { top: 0, distance: 1, start: 0, end: 0 };
+    const recording = section.querySelector<HTMLElement>(".narrated-wallet-video");
+    const player = recording?.querySelector("video");
+    const composition = section.querySelector<HTMLElement>(".optical-composition");
+    const mobile = window.matchMedia("(max-width: 767px)");
+    let layout = { top: 0, distance: 1, height: 1, start: 0, end: 0 };
+    let geometry: VideoFocusGeometry | null = null;
     let stale = true;
     const measure = () => {
       const height = scene?.offsetHeight ?? window.innerHeight;
       const top = section.getBoundingClientRect().top + window.scrollY;
       const start = Math.min(window.innerHeight * 0.73, window.innerHeight - button.offsetHeight - 32);
       const end = slot && scene && slot.offsetParent ? slot.offsetTop : start;
-      layout = { top, distance: section.offsetHeight - height, start, end };
+      layout = { top, distance: section.offsetHeight - height, height, start, end };
+      // The recording keeps its final layout; the unfocused framing is a transform of it, so the
+      // scroll handoff never re-lays-out the video (the main source of stutter).
+      const aspect = player && player.videoHeight > 0 ? player.videoWidth / player.videoHeight : 1.48148148;
+      geometry = iface && composition ? {
+        width: iface.clientWidth, height: iface.clientHeight, aspect, mobile: mobile.matches,
+        gap: composition.clientWidth < 1280 ? 32 : 48,
+      } : null;
       stale = false;
     };
     const written = new Map<string, string>();
@@ -61,12 +73,23 @@ export function ScrollIntro() {
       write(section, "--opening-blur", `${round(opening.blur)}px`);
       write(section, "--opening-scene", `${round(opening.scene)}`);
       if (journey) write(journey, "--opening-scene", `${round(opening.scene)}`);
-      const { top, distance, start, end } = layout;
-      const state = getForwardIntroProgress(motion.matches ? distance : window.scrollY - top, distance, furthestProgress, previousScroll - top);
-      previousScroll = window.scrollY;
-      furthestProgress = state.progress;
+      const { top, distance, height, start, end } = layout;
+      const scroll = motion.matches ? distance : window.scrollY - top;
+      const step = stepIntroScroll(scrollState ?? createIntroScrollState(scroll), scroll, distance, height);
+      scrollState = step.state;
+      const state = step.view;
+      // Upward return: the presentation slides down with the page while the title slides in above.
+      const pan = motion.matches ? 0 : step.pan;
+      write(section, "--return-y", `${Math.round(pan * height)}px`);
+      write(section, "--return-title-y", `${step.returning && !motion.matches ? Math.round((pan - 1) * height) : 0}px`);
+      if (step.arrived) section.dataset["returnArrival"] = "true";
+      else if (state.progress > 0 && section.dataset["returnArrival"]) delete section.dataset["returnArrival"];
       const focus = getProductFocus(state.progress);
       write(section, "--product-focus", `${round(focus.focus)}`);
+      if (recording) {
+        const transform = motion.matches || !geometry ? "none" : getFocusedVideoTransform(geometry, focus.focus);
+        if (recording.style.transform !== transform) recording.style.transform = transform;
+      }
       const ready = String(motion.matches || state.content >= 0.5);
       if (iface && iface.dataset["presentationReady"] !== ready) iface.dataset["presentationReady"] = ready;
       write(button, "--cta-y", `${Math.round(start + (end - start) * state.cta)}px`);
@@ -99,8 +122,16 @@ export function ScrollIntro() {
     const observer = new ResizeObserver(remeasure);
     observer.observe(section);
     if (scene) observer.observe(scene);
+    if (iface) observer.observe(iface);
+    player?.addEventListener("loadedmetadata", remeasure);
+    // Scroll events are coalesced into one update per frame.
+    let scrollFrame = 0;
+    const onScroll = () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => { scrollFrame = 0; refresh(); });
+    };
     refresh();
-    window.addEventListener("scroll", refresh, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", remeasure);
     window.addEventListener("pageshow", remeasure);
     window.addEventListener("focus", refresh);
@@ -110,7 +141,10 @@ export function ScrollIntro() {
       driver.stop();
       journey?.removeAttribute("data-intro-live");
       observer.disconnect();
-      window.removeEventListener("scroll", refresh);
+      window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(scrollFrame);
+      player?.removeEventListener("loadedmetadata", remeasure);
+      if (recording) recording.style.transform = "";
       window.removeEventListener("resize", remeasure);
       cancelAnimationFrame(resizeFrame);
       window.removeEventListener("pageshow", remeasure);

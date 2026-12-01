@@ -1733,3 +1733,21 @@ body { overflow-x: clip; }
 .panoramic-intro .holo-product { filter: none; will-change: opacity; }
 .optical-product-intro .optical-composition .holo-copy::before { backdrop-filter: none; }
 .horizon-backdrop .signal-network { will-change: opacity; }
+
+/* Smooth opening (Dec 2026): the recording keeps one layout and only transforms during the
+   handoff; the upward return slides the presentation down while the title slides in above. */
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-product-intro .optical-composition { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .editorial-product-intro .optical-composition .holo-copy { position: absolute; left: 0; top: 50%; width: 40%; translate: 0 -50%; z-index: 2; }
+  .editorial-product-intro .narrated-wallet-video { transform-origin: 0 0; will-change: transform; }
+  .horizon-intro .holo-product, .horizon-intro .persistent-live-dock { translate: 0 var(--return-y, 0px); }
+  .horizon-intro .intro-title-layer, .horizon-intro .horizon-livestream { translate: 0 var(--return-title-y, 0px); }
+  .horizon-intro[data-return-arrival="true"] .persistent-live-dock { animation: intro-return-arrival .45s ease-out both; }
+  .persistent-live-dock { contain: layout style; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
+  .editorial-product-intro .optical-composition .holo-copy { top: 0; right: 0; width: auto; height: 280px; translate: none; }
+  .editorial-product-intro .integrated-interface { margin-top: 0; }
+}
+@keyframes intro-return-arrival { from { opacity: 0; } to { opacity: 1; } }
+.horizon-backdrop .signal-network.signal-motion, .horizon-intro .signal-network.signal-motion { top: 55%; height: 45%; transform-origin: 50% -11.1%; }
