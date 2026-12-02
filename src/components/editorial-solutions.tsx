@@ -3,9 +3,9 @@ import { ArrowDown, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getToolJourneyPhase, getToolPhaseOffset, WALLET_TOOLS } from "@/lib/tool-journey";
 
-export function EditorialSolutions({ videoUrl }: { videoUrl: string }) {
+export function EditorialSolutions({ videoUrls }: { videoUrls: (string | undefined)[] }) {
   const area = useRef<HTMLElement>(null);
-  const recording = useRef<HTMLVideoElement>(null);
+  const recordings = useRef<(HTMLVideoElement | null)[]>([]);
   const [phase, setPhase] = useState(0);
   const [reduced, setReduced] = useState(false);
   const [inView, setInView] = useState(false);
@@ -48,11 +48,12 @@ export function EditorialSolutions({ videoUrl }: { videoUrl: string }) {
     };
   }, []);
   useEffect(() => {
-    const video = recording.current;
-    if (!video) return;
-    // Try narrated playback first; browsers that block audible autoplay fall back to muted.
-    if (phase === 0 && inView && !reduced) void video.play().catch(() => { video.muted = true; return video.play(); }).catch(() => {});
-    else video.pause();
+    recordings.current.forEach((video, index) => {
+      if (!video) return;
+      // Try narrated playback first; browsers that block audible autoplay fall back to muted.
+      if (phase === index && inView && !reduced) void video.play().catch(() => { video.muted = true; return video.play(); }).catch(() => {});
+      else video.pause();
+    });
   }, [phase, inView, reduced]);
   const move = (next: number) => {
     const element = area.current;
@@ -70,7 +71,7 @@ export function EditorialSolutions({ videoUrl }: { videoUrl: string }) {
           <p className="tool-caption"><span>{tool.n} / 04</span>{tool.label}</p>
           <div className="tool-focus">
             <div className="tool-video">
-              {index === 0 ? <video ref={recording} src={videoUrl} loop playsInline controls preload="metadata" aria-label="Video: Wallet quality filters"/> : <div className="tool-video-pending"><Video aria-hidden="true"/><span>Video coming soon</span></div>}
+              {videoUrls[index] ? <video ref={el => { recordings.current[index] = el; }} src={videoUrls[index]} loop playsInline controls preload="metadata" aria-label={`Video: ${tool.label}`}/> : <div className="tool-video-pending"><Video aria-hidden="true"/><span>Video coming soon</span></div>}
             </div>
             <h3><span className="tool-bullet" aria-hidden="true"/><span>{tool.lines.map((line, i) => <span key={line} className={i === 2 ? "text-primary" : undefined}>{line}</span>)}</span></h3>
           </div>
