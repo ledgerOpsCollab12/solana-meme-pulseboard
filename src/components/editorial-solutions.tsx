@@ -50,7 +50,8 @@ export function EditorialSolutions({ videoUrl }: { videoUrl: string }) {
   useEffect(() => {
     const video = recording.current;
     if (!video) return;
-    if (phase === 0 && inView && !reduced) void video.play().catch(() => {});
+    // Try narrated playback first; browsers that block audible autoplay fall back to muted.
+    if (phase === 0 && inView && !reduced) void video.play().catch(() => { video.muted = true; return video.play(); }).catch(() => {});
     else video.pause();
   }, [phase, inView, reduced]);
   const move = (next: number) => {
@@ -69,7 +70,7 @@ export function EditorialSolutions({ videoUrl }: { videoUrl: string }) {
           <p className="tool-caption"><span>{tool.n} / 04</span>{tool.label}</p>
           <div className="tool-focus">
             <div className="tool-video">
-              {index === 0 ? <video ref={recording} src={videoUrl} muted loop playsInline controls preload="metadata" aria-label="Video: Wallet quality filters"/> : <div className="tool-video-pending"><Video aria-hidden="true"/><span>Video coming soon</span></div>}
+              {index === 0 ? <video ref={recording} src={videoUrl} loop playsInline controls preload="metadata" aria-label="Video: Wallet quality filters"/> : <div className="tool-video-pending"><Video aria-hidden="true"/><span>Video coming soon</span></div>}
             </div>
             <h3><span className="tool-bullet" aria-hidden="true"/><span>{tool.lines.map((line, i) => <span key={line} className={i === 2 ? "text-primary" : undefined}>{line}</span>)}</span></h3>
           </div>
