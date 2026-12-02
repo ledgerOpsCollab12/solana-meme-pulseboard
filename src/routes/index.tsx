@@ -81,7 +81,7 @@ function Index() {
       <div className="ed-home-story">
         <ProblemBillboard problems={PROBLEMS} />
         <div className="original-cta-position"><OriginalCtaStrip idx="CTA/02" title="Stop copying blind." text="Filter wallets by consistency, win rate and behavior before you follow a single trade." /></div>
-        <EditorialSolutions videoUrl="/__l5e/assets-v1/5a6247af-752e-49ec-94fd-b3b2c0cd51b6/filter-consistency-narrated-v2.mp4" />
+        <EditorialSolutions videoUrl="/__l5e/assets-v1/360e6ba3-4d5f-4f24-8847-742ac98896ae/filter-consistency-narrated-v3.mp4" />
         <div className="original-cta-position"><OriginalCtaStrip idx="CTA/03" title="Get the alerts before the pump." text="Add profitable wallets to your panel and see every move as it happens." label="Start tracking free" /></div>
         <aside id="api-notice" className="api-notice" aria-labelledby="api-notice-title">
           <div><p className="up-eyebrow">API & CUSTOM SOLUTIONS</p><h2 id="api-notice-title">Blockchain data<br/><em>on your terms.</em></h2><p>Direct blockchain data. The latency you need.<br/>API access, simple queries, and custom tools.</p></div>
