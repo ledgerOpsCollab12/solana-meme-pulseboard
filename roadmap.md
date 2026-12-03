@@ -95,3 +95,4 @@
 - [x] Deliver an unapplied phone spacing mockup with clearer title, benefits, video and CTA separation.
 - [x] Pin the phone CTA after product arrival, raise the separate AMM strip by 20svh in document flow, and make road icons non-overlapping with miniature smooth entrances; verified mobile/desktop, 98 tests and build OK.
 - [ ] Apply the phone spacing mockup only after Patricio approves the proposal.
+- [x] Applied the approved mobile spacing on the first video: more air between title, benefits, recording and live CTA, with the largest gap between benefits and recording; verified 390x844, 375x667 and 360x640 fit on one screen, desktop unchanged, build OK and 98 tests.

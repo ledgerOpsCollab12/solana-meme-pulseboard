@@ -1768,8 +1768,8 @@ body { overflow-x: clip; }
   .horizon-intro.editorial-product-intro .holo-sticky { height:100svh; min-height:640px; }
   .horizon-journey .editorial-product-intro { height:calc(max(100svh,640px) + 160svh); }
   .horizon-intro.editorial-product-intro .holo-product.optical-product { inset:60px 16px auto; height:auto; }
-  .editorial-product-intro .optical-composition { display:flex; flex-direction:column; gap:14px; height:auto; }
-  .editorial-product-intro .optical-composition .holo-copy { position:relative; top:auto; left:auto; right:auto; width:100%; height:auto; translate:none; gap:10px; opacity:var(--shell-opacity,0); }
+  .editorial-product-intro .optical-composition { display:flex; flex-direction:column; gap:clamp(30px,6.4svh,56px); height:auto; }
+  .editorial-product-intro .optical-composition .holo-copy { position:relative; top:auto; left:auto; right:auto; width:100%; height:auto; translate:none; gap:clamp(14px,2.7svh,24px); opacity:var(--shell-opacity,0); }
   .editorial-product-intro .optical-composition .holo-copy .ef-tag { display:none; }
   .horizon-intro.editorial-product-intro .optical-composition .holo-copy h2 { font-size:26px; line-height:1.12; margin:0; }
   .editorial-product-intro .product-benefits { font-size:13.5px; line-height:1.45; gap:6px; }

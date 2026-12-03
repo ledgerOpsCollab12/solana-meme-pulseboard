@@ -51,9 +51,10 @@ export function ScrollIntro() {
       const height = scene?.offsetHeight ?? window.innerHeight;
       const top = section.getBoundingClientRect().top + window.scrollY;
       const start = Math.min(window.innerHeight * 0.73, window.innerHeight - button.offsetHeight - 32);
-      // Phones: the live CTA sits right under the full-size recording instead of the screen bottom.
-      if (slot && product) {
-        slot.style.top = mobile.matches ? `${product.offsetTop + product.offsetHeight + 18}px` : "";
+        // Phones: the live CTA sits right under the full-size recording instead of the screen bottom.
+        if (slot && product) {
+          const ctaGap = Math.round(Math.min(34, Math.max(18, window.innerHeight * 0.038)));
+          slot.style.top = mobile.matches ? `${product.offsetTop + product.offsetHeight + ctaGap}px` : "";
         slot.style.bottom = mobile.matches ? "auto" : "";
       }
       const end = slot && scene && slot.offsetParent ? slot.offsetTop : start;
