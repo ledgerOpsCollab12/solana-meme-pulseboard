@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getToolJourneyPhase, getToolPhaseOffset, WALLET_TOOLS } from "@/lib/tool-journey";
+import { createScrollGate } from "@/lib/scroll-gate";
 
 export function EditorialSolutions({ videoUrls }: { videoUrls: (string | undefined)[] }) {
   const area = useRef<HTMLElement>(null);
@@ -9,6 +10,7 @@ export function EditorialSolutions({ videoUrls }: { videoUrls: (string | undefin
   const [phase, setPhase] = useState(0);
   const [reduced, setReduced] = useState(false);
   const [inView, setInView] = useState(false);
+  const gate = useRef<ReturnType<typeof createScrollGate> | null>(null);
   useEffect(() => {
     const element = area.current;
     if (!element) return;
@@ -23,6 +25,10 @@ export function EditorialSolutions({ videoUrls }: { videoUrls: (string | undefin
     const resize = new ResizeObserver(syncNav);
     if (nav) resize.observe(nav);
     syncNav();
+    const scrollGate = createScrollGate();
+    gate.current = scrollGate;
+    let previousScroll: number | null = null;
+    let previousPhase = -1;
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -30,7 +36,19 @@ export function EditorialSolutions({ videoUrls }: { videoUrls: (string | undefin
       if (!scene) return;
       const rect = element.getBoundingClientRect();
       const navHeight = nav?.offsetHeight ?? 100;
-      setPhase(getToolJourneyPhase(navHeight - rect.top, element.offsetHeight - scene.offsetHeight));
+      const scroll = navHeight - rect.top;
+      const distance = element.offsetHeight - scene.offsetHeight;
+      const next = getToolJourneyPhase(scroll, distance);
+      const sectionTop = window.scrollY + rect.top - navHeight;
+      if (!motion.matches && previousScroll !== null) {
+        // Entering from the problems: a strong swipe stops on the first video.
+        if (previousScroll < 0 && scroll >= 0) scrollGate.hold(sectionTop + getToolPhaseOffset(0, distance));
+        // Reaching the last video: leaving needs a new swipe.
+        else if (next === 3 && previousPhase !== 3 && scroll > previousScroll) scrollGate.hold(sectionTop + getToolPhaseOffset(3, distance));
+      }
+      previousScroll = scroll;
+      previousPhase = next;
+      setPhase(next);
       setInView(rect.top < window.innerHeight && rect.bottom > navHeight && !document.hidden);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
@@ -39,6 +57,7 @@ export function EditorialSolutions({ videoUrls }: { videoUrls: (string | undefin
     window.addEventListener("resize", schedule);
     document.addEventListener("visibilitychange", schedule);
     return () => {
+      scrollGate.destroy();
       cancelAnimationFrame(frame);
       resize.disconnect();
       motion.removeEventListener("change", syncMotion);
@@ -59,6 +78,7 @@ export function EditorialSolutions({ videoUrls }: { videoUrls: (string | undefin
     const element = area.current;
     const scene = element?.querySelector<HTMLElement>(".tool-scene");
     if (!element || !scene) return;
+    gate.current?.pause(1200);
     const navHeight = document.querySelector<HTMLElement>(".site-nav")?.offsetHeight ?? 100;
     window.scrollTo({ top: window.scrollY + element.getBoundingClientRect().top - navHeight + getToolPhaseOffset(next, element.offsetHeight - scene.offsetHeight), behavior: reduced ? "instant" : "smooth" });
   };
@@ -79,7 +99,7 @@ export function EditorialSolutions({ videoUrls }: { videoUrls: (string | undefin
       </div>
       <nav className="tool-progress" aria-label="Wallet tools">
         <div>{WALLET_TOOLS.map((tool, index) => <Button key={tool.n} variant="ghost" size="icon" title={tool.label} aria-label={`Show ${tool.label}`} aria-current={phase === index ? "step" : undefined} onClick={() => move(index)}>{tool.n}</Button>)}</div>
-        <Button variant="ghost" size="icon" title={phase === 3 ? "Continue to API access" : "Next tool"} aria-label={phase === 3 ? "Continue to API access" : "Next tool"} onClick={() => phase === 3 ? document.getElementById("api-notice")?.scrollIntoView({ behavior: reduced ? "instant" : "smooth" }) : move(phase + 1)}><ArrowDown/></Button>
+        <Button variant="ghost" size="icon" title={phase === 3 ? "Continue to API access" : "Next tool"} aria-label={phase === 3 ? "Continue to API access" : "Next tool"} onClick={() => phase === 3 ? (gate.current?.pause(1200), document.getElementById("api-notice")?.scrollIntoView({ behavior: reduced ? "instant" : "smooth" })) : move(phase + 1)}><ArrowDown/></Button>
       </nav>
     </div>
   </section>;

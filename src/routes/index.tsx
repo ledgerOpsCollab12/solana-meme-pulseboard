@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Code2, MessageSquare, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Code2, Menu, MessageSquare, Sparkles, X } from "lucide-react";
 import { RequestForm } from "@/components/request-form";
 import { PROGRAM_URL } from "@/lib/request-schema";
 import { ProblemBillboard } from "@/components/problem-billboard";
@@ -65,12 +66,14 @@ function OriginalCtaStrip({ idx, title, text, href = PROGRAM_URL, label = "Open 
 }
 
 function Index() {
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <main className="landing-main mx-auto max-w-[1360px] px-5 lg:px-10">
       <ScrollIntro />
-      <nav className="site-nav" aria-label="Main navigation">
-        <div className="site-nav-actions">
+      <nav className="site-nav" aria-label="Main navigation" data-open={menuOpen}>
+        <Button type="button" variant="outline" size="icon" className="site-nav-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="site-nav-actions" onClick={() => setMenuOpen(o => !o)}>{menuOpen ? <X /> : <Menu />}</Button>
+        <div id="site-nav-actions" className="site-nav-actions" onClick={e => { if ((e.target as HTMLElement).closest("a")) setMenuOpen(false); }}>
           <Button asChild variant="outline"><a href="#decoding"><MessageSquare /> Decoding memecoin market for you</a></Button>
           <div className="tracker-access">
             <Button asChild className="nav-tracker"><a href={PROGRAM_URL} target="_blank" rel="noopener noreferrer">Open the live tracker <ArrowUpRight /></a></Button>

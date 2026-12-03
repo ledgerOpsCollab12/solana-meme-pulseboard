@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getBillboardOffset, getBillboardStage } from "@/lib/billboard-progress";
+import { createScrollGate } from "@/lib/scroll-gate";
 
 type Problem = {
   n: string;
@@ -19,6 +20,7 @@ export function ProblemBillboard({ problems }: { problems: Problem[] }) {
   const section = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const [reduced, setReduced] = useState(false);
+  const gate = useRef<ReturnType<typeof createScrollGate> | null>(null);
   const navHeight = () => document.querySelector<HTMLElement>(".site-nav")?.offsetHeight ?? 100;
   useEffect(() => {
     const element = section.current;
@@ -27,23 +29,34 @@ export function ProblemBillboard({ problems }: { problems: Problem[] }) {
     const syncMotion = () => setReduced(motion.matches);
     syncMotion();
     motion.addEventListener("change", syncMotion);
+    const scrollGate = createScrollGate();
+    gate.current = scrollGate;
+    let previous = -1;
     let frame = 0;
     const update = () => {
       frame = 0;
       const scene = element.querySelector<HTMLElement>(".pb-scene");
-      if (scene) setActive(getBillboardStage(navHeight() - element.getBoundingClientRect().top, element.offsetHeight - scene.offsetHeight, problems.length));
+      if (!scene) return;
+      const rect = element.getBoundingClientRect();
+      const distance = element.offsetHeight - scene.offsetHeight;
+      const stage = getBillboardStage(navHeight() - rect.top, distance, problems.length);
+      // Each new slide holds the page until the swipe that reached it ends.
+      if (previous !== -1 && stage !== previous && !motion.matches) scrollGate.hold(window.scrollY + rect.top - navHeight() + getBillboardOffset(stage, distance, problems.length));
+      previous = stage;
+      setActive(stage);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); motion.removeEventListener("change", syncMotion); };
+    return () => { scrollGate.destroy(); cancelAnimationFrame(frame); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); motion.removeEventListener("change", syncMotion); };
   }, [problems.length]);
 
   const move = (stage: number) => {
     const element = section.current;
     const scene = element?.querySelector<HTMLElement>(".pb-scene");
     if (!element || !scene) return;
+    gate.current?.pause(1200);
     window.scrollTo({ top: window.scrollY + element.getBoundingClientRect().top - navHeight() + getBillboardOffset(stage, element.offsetHeight - scene.offsetHeight, problems.length), behavior: reduced ? "instant" : "smooth" });
   };
 

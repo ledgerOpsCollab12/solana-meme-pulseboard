@@ -88,10 +88,11 @@ export function ScrollIntro() {
       write(section, "--return-title-y", `${step.returning && !motion.matches ? Math.round((pan - 1) * height) : 0}px`);
       if (step.arrived) section.dataset["returnArrival"] = "true";
       else if (state.progress > 0 && section.dataset["returnArrival"]) delete section.dataset["returnArrival"];
-      const focus = getProductFocus(state.progress);
+      // Phones keep the arrival layout: the recording does not move up to full width.
+      const focus = mobile.matches ? { focus: 0, ready: true } : getProductFocus(state.progress);
       write(section, "--product-focus", `${round(focus.focus)}`);
       if (recording) {
-        const transform = motion.matches || !geometry ? "none" : getFocusedVideoTransform(geometry, focus.focus);
+        const transform = motion.matches || !geometry || mobile.matches ? "none" : getFocusedVideoTransform(geometry, focus.focus);
         if (recording.style.transform !== transform) recording.style.transform = transform;
       }
       const ready = String(motion.matches || state.content >= 0.5);
