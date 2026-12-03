@@ -36,7 +36,7 @@ const PROBLEMS = [
   {
     n: "01",
     left: <>Every Solana trade. Every top wallet. <em>Proven on-chain.</em></>,
-    short: "Leaderboard",
+    short: "Not a simple leaderboard",
     compare: [
       { label: "Traditional leaderboards", tone: "muted" as const, text: "Traditional leaderboards only show wallets that meet their entry rules. Many are there to get noticed and promote tokens, and their PnL usually comes from one lucky hit." },
       { label: "Our leaderboard", tone: "accent" as const, text: "We analyze every active wallet on Solana and rank them by quality and PnL. No entry rules, no self-promotion: just who actually wins." },
