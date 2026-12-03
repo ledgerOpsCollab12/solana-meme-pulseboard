@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isGateReleased } from "./scroll-gate";
+import { isFreshWheel, isGateReleased } from "./scroll-gate";
 
 describe("scroll gate", () => {
   it("holds while the reaching gesture's momentum keeps arriving", () => {
@@ -13,5 +13,17 @@ describe("scroll gate", () => {
   });
   it("releases once the gesture has ended so a new scroll can pass", () => {
     expect(isGateReleased(1000, 0, 700, false)).toBe(true);
+  });
+});
+
+describe("mouse wheel", () => {
+  it("treats an equal-sized wheel notch as a new scroll", () => {
+    expect(isFreshWheel(100, 100)).toBe(true);
+  });
+  it("treats decaying trackpad momentum as the same gesture", () => {
+    expect(isFreshWheel(40, 60)).toBe(false);
+  });
+  it("ignores tiny momentum tails", () => {
+    expect(isFreshWheel(5, 2)).toBe(false);
   });
 });
