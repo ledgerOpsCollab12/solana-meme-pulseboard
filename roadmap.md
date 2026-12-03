@@ -89,3 +89,4 @@
 - [x] Rebuilt all four narrated videos from the uploads with one natural voice speed: scenes pause on each text until its line finishes (+0.5 s), timing manifest drives the hero CTA ending; only the replaced closing line of the filter video comes from a separate take and was slowed slightly to match.
 - [x] Re-recorded each video's narration as one connected, slightly faster Charon take and retimed the footage so each text lasts as long as its line, with short transitions between texts.
 - [x] Strong swipes stop on each problem slide, the first and last video; longer slide scroll; phone menu button; phone opening stacked without video handoff.
+- [x] Added narrated tokens video to tool 4 (same Charon speed, retimed captions, quiet music).

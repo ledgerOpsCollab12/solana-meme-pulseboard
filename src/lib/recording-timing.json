@@ -243,5 +243,58 @@
         "tempo": 1
       }
     ]
+  },
+  "tokens": {
+    "duration": 38.967,
+    "cues": [
+      {
+        "text": "Access the tokens section",
+        "start": 0,
+        "end": 1.6,
+        "captionStart": 0,
+        "captionEnd": 1.625,
+        "tempo": 1
+      },
+      {
+        "text": "To view tokens with open orders from profitable wallets",
+        "start": 1.95,
+        "end": 4.9,
+        "captionStart": 1.95,
+        "captionEnd": 5.04,
+        "tempo": 1
+      },
+      {
+        "text": "Use the filters from above to view tokens with open orders from wallets that fit your requirements",
+        "start": 5.43,
+        "end": 10.1,
+        "captionStart": 5.43,
+        "captionEnd": 10.44,
+        "tempo": 1
+      },
+      {
+        "text": "For example, tokens with open orders from wallets that generated a P&L of 1,000 USD or more in the last hour and opened their orders in the last 5 minutes",
+        "start": 10.44,
+        "end": 19.57,
+        "captionStart": 10.44,
+        "captionEnd": 19.79,
+        "tempo": 1
+      },
+      {
+        "text": "Enable the Auto-Pin feature to automatically move any token that receives a buy order to the top of the list",
+        "start": 20.16,
+        "end": 25.96,
+        "captionStart": 20.16,
+        "captionEnd": 26.19,
+        "tempo": 1
+      },
+      {
+        "text": "And see in real time the metadata of each token such as price, age, PnL wallets, volume, makers, percentage price changes, liquidity, FDV and market cap",
+        "start": 26.49,
+        "end": 37.64,
+        "captionStart": 26.49,
+        "captionEnd": 38.967,
+        "tempo": 1
+      }
+    ]
   }
 }

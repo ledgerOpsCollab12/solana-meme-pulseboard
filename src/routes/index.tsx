@@ -13,6 +13,7 @@ import { UpcomingPage } from "@/components/upcoming/upcoming-page";
 import filterVideo from "@/assets/filter-connected-voice.mp4.asset.json";
 import botVideo from "@/assets/bot-connected-voice.mp4.asset.json";
 import alertsVideo from "@/assets/alerts-connected-voice.mp4.asset.json";
+import tokensVideo from "@/assets/tokens-connected-voice.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -87,7 +88,7 @@ function Index() {
       <div className="ed-home-story">
         <ProblemBillboard problems={PROBLEMS} />
         <div className="original-cta-position"><OriginalCtaStrip idx="CTA/02" title="Stop copying blind." text="Filter wallets by consistency, win rate and behavior before you follow a single trade." /></div>
-        <EditorialSolutions videoUrls={[filterVideo.url, botVideo.url, alertsVideo.url]} />
+        <EditorialSolutions videoUrls={[filterVideo.url, botVideo.url, alertsVideo.url, tokensVideo.url]} />
         <div className="original-cta-position"><OriginalCtaStrip idx="CTA/03" title="Get the alerts before the pump." text="Add profitable wallets to your panel and see every move as it happens." label="Start tracking free" /></div>
         <aside id="api-notice" className="api-notice" aria-labelledby="api-notice-title">
           <div><p className="up-eyebrow">API & CUSTOM SOLUTIONS</p><h2 id="api-notice-title">Blockchain data<br/><em>on your terms.</em></h2><p>Direct blockchain data. The latency you need.<br/>API access, simple queries, and custom tools.</p></div>
