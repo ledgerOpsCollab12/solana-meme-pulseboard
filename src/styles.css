@@ -1129,7 +1129,7 @@ body { overflow-x: clip; }
 
 /* Original narrated recording uses the approved floating frame, not a live replica. */
 .optical-product-intro .integrated-interface:has(.narrated-wallet-video) { container-type: size; display: flex; justify-content: center; align-items: flex-start; }
-.narrated-wallet-video { --recording-aspect: 1.48148148; position: relative; display: flex; flex-direction: column; width: min(100%, calc(100cqh * var(--recording-aspect))); height: auto; min-height: 0; overflow: hidden; border: 1px solid var(--replica-border); border-radius: 8px; background: var(--recording-surface); box-shadow: var(--product-float-shadow); }
+.narrated-wallet-video { --recording-aspect: 1.77777778; position: relative; display: flex; flex-direction: column; width: min(100%, calc(100cqh * var(--recording-aspect))); height: auto; min-height: 0; overflow: hidden; border: 1px solid var(--replica-border); border-radius: 8px; background: var(--recording-surface); box-shadow: var(--product-float-shadow); }
 .panoramic-intro .holo-video .narrated-wallet-recording { display: block; flex: none; width: 100%; height: auto; aspect-ratio: var(--recording-aspect); object-fit: contain; background: var(--recording-surface); }
 /* Minimal floating controls: hidden until the visitor hovers or focuses the player. */
 .narrated-video-controls { position: absolute; left: 50%; bottom: 10px; transform: translate(-50%, 6px); display: flex; align-items: center; gap: 6px; width: min(calc(100% - 24px), 480px); padding: 6px; border: 0; border-radius: 6px; background: var(--replica-surface); color: var(--replica-text); box-shadow: none; opacity: 0; pointer-events: none; transition: opacity 180ms ease, transform 180ms ease; }

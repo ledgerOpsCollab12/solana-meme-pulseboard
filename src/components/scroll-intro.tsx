@@ -2,10 +2,13 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NarratedWalletVideo } from "@/components/narrated-wallet-video";
+import heroMp4 from "@/assets/hero-final-dec03.mp4.asset.json";
+import heroWebm from "@/assets/hero-final-dec03.webm.asset.json";
+import heroPoster from "@/assets/hero-final-dec03-poster.jpg.asset.json";
 const NARRATED_RECORDING = {
-  mp4: "/__l5e/assets-v1/8646a5a3-330f-4189-a690-839b8195c9b3/wallet-tour-dynamic-nov09-v3.mp4",
-  webm: "/__l5e/assets-v1/912c8ca3-3034-4128-9061-a2272d34b438/wallet-tour-dynamic-v3.webm",
-  poster: "/__l5e/assets-v1/0aa1d116-3afc-4fcf-982d-c62512a29970/wallet-tour-dynamic-v3-poster.jpg",
+  mp4: heroMp4.url,
+  webm: heroWebm.url,
+  poster: heroPoster.url,
   endingStart: 54.97,
 } as const;
 import { createIntroScrollState, stepIntroScroll, type IntroScrollState } from "@/lib/forward-intro";
@@ -51,7 +54,7 @@ export function ScrollIntro() {
       layout = { top, distance: section.offsetHeight - height, height, start, end };
       // The recording keeps its final layout; the unfocused framing is a transform of it, so the
       // scroll handoff never re-lays-out the video (the main source of stutter).
-      const aspect = player && player.videoHeight > 0 ? player.videoWidth / player.videoHeight : 1.48148148;
+      const aspect = player && player.videoHeight > 0 ? player.videoWidth / player.videoHeight : 16 / 9;
       geometry = iface && composition ? {
         width: iface.clientWidth, height: iface.clientHeight, aspect, mobile: mobile.matches,
         gap: composition.clientWidth < 1280 ? 32 : 48,
