@@ -1,8 +1,8 @@
 export const WALLET_TOOLS = [
   { n: "01", label: "Quality filters", lines: ["Filter for", "consistency.", "Not just profit."] },
-  { n: "02", label: "Bot & human behavior", lines: ["Know if you’re", "following a", "bot or human."] },
-  { n: "03", label: "Real-time alerts", lines: ["See your", "tracked wallets", "move. Live."] },
-  { n: "04", label: "Token understanding", lines: ["Find tokens", "profitable", "wallets hold."] },
+  { n: "02", label: "Real-time alerts", lines: ["See your", "tracked wallets", "move. Live."] },
+  { n: "03", label: "Token understanding", lines: ["Find tokens", "profitable", "wallets hold."] },
+  { n: "04", label: "Bot & human behavior", lines: ["Know if you’re", "following a", "bot or human."] },
 ] as const;
 
 /** Share of the scroll held on the fourth tool before releasing into the next section. */

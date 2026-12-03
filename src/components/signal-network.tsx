@@ -29,7 +29,10 @@ export function SignalNetwork() {
     const lanes = Array.from({ length: 35 }, (_, i) => (i - 17) / 9);
     const journey = element.closest<HTMLElement>(".horizon-journey");
     const strip = journey?.querySelector<HTMLElement>(".marquee");
-    const targets = strip?.querySelectorAll<HTMLImageElement>(".marquee-item img");
+    const items = strip?.querySelectorAll<HTMLElement>(".marquee-item");
+    const images = strip ? Array.from(strip.querySelectorAll<HTMLImageElement>(".marquee-item img")) : null;
+    let frozenTime = 0;
+    let flying = false;
     // Logos are pre-clipped into rounded sprites once, instead of clipping every frame.
     const sprites: (HTMLCanvasElement | null)[] = PROTOCOLS.map(() => null);
     const logos = PROTOCOLS.map(([, name], i) => {
@@ -64,7 +67,7 @@ export function SignalNetwork() {
       const assembly = window.scrollY < height * 0.25 ? measured : Math.max(measured, lastAssembly);
       const assembling = assembly > 0 && assembly < 1;
       const bounds = assembling ? lanesLayer.getBoundingClientRect() : null;
-      const targetRects = assembling && targets ? Array.from(targets, (target) => target.getBoundingClientRect()) : [];
+      const itemRects = assembling && items ? Array.from(items, (item) => item.getBoundingClientRect()) : [];
       if (strip && assembly !== lastAssembly) {
         lastAssembly = assembly;
         strip.style.setProperty("--protocol-assembly", `${assembly}`);
@@ -88,28 +91,38 @@ export function SignalNetwork() {
           }
         }
       });
-      // Protocol marks share the signals' depth velocity and perspective.
-      if (assembly < 1) logos.forEach((_, i) => {
+      // Protocol marks ride the road (60% larger) until the strip arrives; then the strip's own
+      // images take off from each mark's road position and settle straight into their slots.
+      const lanesOf = [-1.25, .85, -.5, 1.5, -.95, .35, 1.1, -.7, .6, -1.6, .2, 1.7];
+      if (assembly <= 0) frozenTime = time;
+      const roadTime = assembly > 0 ? frozenTime : time;
+      const roadPoint = (i: number) => {
+        const depth = .09 + ((roadTime * .045 + i * .137) % .91);
+        return { depth, point: project(lanesOf[i] ?? 0, depth), size: (12 + depth * depth * 44) * 1.6 };
+      };
+      if (assembly <= 0) logos.forEach((_, i) => {
         const image = sprites[i];
         if (!image) return;
-        const lane = [-1.25, .85, -.5, 1.5, -.95, .35, 1.1, -.7, .6, -1.6, .2, 1.7][i] ?? 0;
-        const cycle = .09 + ((time * .045 + i * .137) % .91);
-        // While assembling, each mark keeps riding out of its lane toward the viewer, then lifts into its slot.
-        const ride = Math.min(1, assembly / .6);
-        const depth = cycle + (1 - cycle) * ride * ride * (3 - 2 * ride);
-        const origin = project(lane, depth);
-        const target = targetRects[i];
-        const lift = Math.max(0, (assembly - .35) / .65);
-        const blend = lift * lift * (3 - 2 * lift);
-        const point = target && bounds ? {
-          x: origin.x + (target.left + target.width / 2 - bounds.left - origin.x) * blend,
-          y: origin.y + (target.top + target.height / 2 - bounds.top - origin.y) * blend,
-        } : origin;
-        const finalSize = target?.width || 40;
-        const size = (12 + depth * depth * 44) * (1 - blend) + finalSize * blend;
-        context.globalAlpha = Math.min(1, depth * 1.2 + assembly);
+        const { depth, point, size } = roadPoint(i);
+        context.globalAlpha = Math.min(1, depth * 1.2);
         context.drawImage(image, point.x - size / 2, point.y - size / 2, size, size);
       });
+      if (images && items && (assembling || (assembly === 1 && flying))) {
+        flying = assembling;
+        const backdrop = bounds ?? lanesLayer.getBoundingClientRect();
+        const eased = assembly * assembly * (3 - 2 * assembly);
+        images.forEach((img, i) => {
+          if (!assembling) { img.style.transform = ""; return; }
+          const slot = itemRects[i];
+          if (!slot || i >= PROTOCOLS.length) return;
+          const { point, size } = roadPoint(i);
+          const cx = slot.left + 20, cy = slot.top + slot.height / 2;
+          const dx = (backdrop.left + point.x - cx) * (1 - eased);
+          const dy = (backdrop.top + point.y - cy) * (1 - eased);
+          const scale = (size / 40) * (1 - eased) + eased;
+          img.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+        });
+      }
       context.globalAlpha = 1;
       if (!motion.matches) schedule();
     };

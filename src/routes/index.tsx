@@ -73,7 +73,10 @@ function Index() {
     <main className="landing-main mx-auto max-w-[1360px] px-5 lg:px-10">
       <ScrollIntro />
       <nav className="site-nav" aria-label="Main navigation" data-open={menuOpen}>
-        <Button type="button" variant="outline" size="icon" className="site-nav-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="site-nav-actions" onClick={() => setMenuOpen(o => !o)}>{menuOpen ? <X /> : <Menu />}</Button>
+        <div className="site-nav-bar">
+          <Button asChild className="nav-tracker site-nav-quick"><a href={PROGRAM_URL} target="_blank" rel="noopener noreferrer">Open the live tracker <ArrowUpRight /></a></Button>
+          <Button type="button" variant="outline" size="icon" className="site-nav-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="site-nav-actions" onClick={() => setMenuOpen(o => !o)}>{menuOpen ? <X /> : <Menu />}</Button>
+        </div>
         <div id="site-nav-actions" className="site-nav-actions" onClick={e => { if ((e.target as HTMLElement).closest("a")) setMenuOpen(false); }}>
           <Button asChild variant="outline"><a href="#decoding"><MessageSquare /> Decoding memecoin market for you</a></Button>
           <div className="tracker-access">
@@ -88,7 +91,7 @@ function Index() {
       <div className="ed-home-story">
         <ProblemBillboard problems={PROBLEMS} />
         <div className="original-cta-position"><OriginalCtaStrip idx="CTA/02" title="Stop copying blind." text="Filter wallets by consistency, win rate and behavior before you follow a single trade." /></div>
-        <EditorialSolutions videoUrls={[filterVideo.url, botVideo.url, alertsVideo.url, tokensVideo.url]} />
+        <EditorialSolutions videoUrls={[filterVideo.url, alertsVideo.url, tokensVideo.url, botVideo.url]} />
         <div className="original-cta-position"><OriginalCtaStrip idx="CTA/03" title="Get the alerts before the pump." text="Add profitable wallets to your panel and see every move as it happens." label="Start tracking free" /></div>
         <aside id="api-notice" className="api-notice" aria-labelledby="api-notice-title">
           <div><p className="up-eyebrow">API & CUSTOM SOLUTIONS</p><h2 id="api-notice-title">Blockchain data<br/><em>on your terms.</em></h2><p>Direct blockchain data. The latency you need.<br/>API access, simple queries, and custom tools.</p></div>

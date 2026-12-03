@@ -90,3 +90,5 @@
 - [x] Re-recorded each video's narration as one connected, slightly faster Charon take and retimed the footage so each text lasts as long as its line, with short transitions between texts.
 - [x] Strong swipes stop on each problem slide, the first and last video; longer slide scroll; phone menu button; phone opening stacked without video handoff.
 - [x] Added narrated tokens video to tool 4 (same Charon speed, retimed captions, quiet music).
+- [x] Dec 3 batch: no title-only opening; logos fly from road into full-width strip; top shade; phone menu tracker button; phone Upcoming guide under menu; road logos +60%; Restart on tool videos; bot/human moved to tool 4.
+- [ ] Phone first-video layout: mockup 15 delivered, awaiting approval.

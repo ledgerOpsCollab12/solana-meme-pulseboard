@@ -788,8 +788,8 @@ body { overflow-x: clip; }
 }
 
 /* SSR and hydration share the same title-only first frame. */
-.horizon-journey { --opening-scene: 0; }
-.horizon-intro { --opening-shift: 12svh; --opening-blur: 0px; --shell-opacity: 0; --content-opacity: 0; --product-focus: 0; }
+.horizon-journey { --opening-scene: 1; }
+.horizon-intro { --opening-shift: 0svh; --opening-blur: 0px; --shell-opacity: 0; --content-opacity: 0; --product-focus: 0; }
 
 /* Reference-only product replica: original dark UI, glass annotations outside. */
 :root {
@@ -1637,14 +1637,14 @@ body { overflow-x: clip; }
 .horizon-intro .persistent-live-cta { font-family:var(--font-display); font-weight:600; }
 .horizon-journey .intro-evidence { padding:16px 0 32px; }
 .horizon-journey .intro-facts { box-sizing:border-box; min-height:100px; margin:0 auto 32px; padding:20px 0; border:1px solid var(--panoramic-edge); border-radius:8px; background:var(--background); align-items:center; }
-.horizon-journey .marquee { box-sizing:border-box; max-width:1100px; margin-inline:auto; height:100px; padding:29px 0; border:1px solid var(--panoramic-edge); border-radius:8px; background:var(--background); }
+.horizon-journey .marquee { box-sizing:border-box; width:100vw; max-width:none; margin-inline:calc(50% - 50vw); height:100px; padding:29px 0; border:0; border-block:1px solid var(--panoramic-edge); border-radius:0; background:var(--background); }
 .horizon-journey .marquee-item { font-family:var(--font-display); }
 @media(min-width:768px) {
  .horizon-intro.optical-product-intro .intro-cta-slot { bottom:16px; height:100px; }
  .horizon-intro.optical-product-intro .persistent-live-dock { min-height:calc(100px * var(--cta-reveal,0)); }
 }
 @media(max-width:767px) {
- .horizon-journey .intro-facts { margin:0 20px 24px; }.horizon-journey .marquee { width:calc(100% - 40px); height:100px; }
+ .horizon-journey .intro-facts { margin:0 20px 24px; }.horizon-journey .marquee { width:100vw; height:100px; }
  .horizon-journey .intro-evidence { padding-top:4px; }.horizon-intro.optical-product-intro .intro-cta-slot { bottom:20px; }
  .footer-brand > a { font-size:28px; }.footer-columns a { font-size:13px; }
 }
@@ -1780,3 +1780,24 @@ body { overflow-x: clip; }
   .horizon-intro.editorial-product-intro .live-dock-copy p, .horizon-intro.editorial-product-intro .live-dock-index { display:none; }
   .horizon-intro.editorial-product-intro .live-dock-copy h3 { font-size:1rem; }
 }
+
+/* Assembly: logos fly as real strip images out of the road, so the strip must not clip them. */
+.horizon-journey .marquee[data-assembled="false"] { overflow:visible; }
+.horizon-journey .marquee[data-assembled="false"] .marquee-item img { opacity:1; will-change:transform; }
+.horizon-journey .marquee:not([data-assembled]) .marquee-item img { opacity:0; }
+/* Thin shade along the top edge of the page, where a menu usually sits. */
+.landing-main::before { content:""; position:fixed; inset:0 0 auto; height:14px; z-index:70; pointer-events:none; background:linear-gradient(var(--top-shade), transparent); }
+:root { --top-shade: color-mix(in oklab, var(--foreground) 10%, transparent); }
+/* Phone menu: live tracker button stays visible beside the menu button. */
+.site-nav-quick { display:none; }
+.site-nav-bar { display:contents; }
+@media (max-width: 767px) {
+  .site-nav-bar { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .site-nav-quick { display:inline-flex; }
+  .site-nav-toggle { align-self:auto; }
+  .up-embedded .up-flow-nav { top:var(--site-nav-height,60px); }
+  .up-embedded .up-feature, .up-embedded .up-filter-intro { scroll-margin-top:calc(var(--site-nav-height,60px) + 90px); }
+}
+/* Road logos 60% larger. */
+.tool-video { position:relative; }
+.tool-restart { position:absolute; top:10px; right:10px; z-index:2; }

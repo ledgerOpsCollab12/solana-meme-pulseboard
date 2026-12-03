@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, Video } from "lucide-react";
+import { ArrowDown, RotateCcw, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getToolJourneyPhase, getToolPhaseOffset, WALLET_TOOLS } from "@/lib/tool-journey";
 import { createScrollGate } from "@/lib/scroll-gate";
@@ -91,7 +91,7 @@ export function EditorialSolutions({ videoUrls }: { videoUrls: (string | undefin
           <p className="tool-caption"><span>{tool.n} / 04</span>{tool.label}</p>
           <div className="tool-focus">
             <div className="tool-video">
-              {videoUrls[index] ? <video ref={el => { recordings.current[index] = el; }} src={videoUrls[index]} loop playsInline controls preload="metadata" aria-label={`Video: ${tool.label}`}/> : <div className="tool-video-pending"><Video aria-hidden="true"/><span>Video coming soon</span></div>}
+              {videoUrls[index] ? <><video ref={el => { recordings.current[index] = el; }} src={videoUrls[index]} loop playsInline controls preload="metadata" aria-label={`Video: ${tool.label}`}/><Button type="button" variant="outline" size="sm" className="tool-restart bg-background/90 text-foreground hover:bg-background" aria-label={`Restart ${tool.label} video`} onClick={() => { const video = recordings.current[index]; if (!video) return; video.currentTime = 0; void video.play().catch(() => {}); }}><RotateCcw/> Restart</Button></> : <div className="tool-video-pending"><Video aria-hidden="true"/><span>Video coming soon</span></div>}
             </div>
             <h3><span className="tool-bullet" aria-hidden="true"/><span>{tool.lines.map((line, i) => <span key={line} className={i === 2 ? "text-primary" : undefined}>{line}</span>)}</span></h3>
           </div>
