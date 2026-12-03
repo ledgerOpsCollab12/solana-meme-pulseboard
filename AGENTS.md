@@ -29,3 +29,4 @@
 - Reuse the complete Upcoming story in embedded and standalone modes; embedded mode omits page chrome and scopes its floating access button to the story so the approved homepage opening stays unchanged.
 - Keep the Tokenization story and static diagrams browser-safe, with document-supplied economics in a tested helper and project CTAs sharing the existing private request form; retained tokens must never be counted as sold capital.
 - Keep the homepage's four-tool journey in one browser-safe sticky scene with three tested transitions and fourth-state release, a static reduced-motion layout and measured menu clearance; API remains separate and original tracker CTAs stay at handoffs, avoiding a trailing empty scroll interval.
+- Keep a checked recording-timing manifest beside the playback helpers and use its hero ending timestamp; render timing and CTA handoff must remain synchronized when caption holds extend a recording.
