@@ -35,4 +35,11 @@ describe("holographic intro progression", () => {
     expect(stage.cta).toBeLessThan(0.25);
     expect(getIntroProgress(1200, 1449)).toMatchObject({ titleOpacity: 0, content: 1, productBlur: 0 });
   });
+  it("settles the phone CTA with the product and keeps it fixed through the remaining scroll", () => {
+    const arrival = getIntroProgress(416, 800);
+    expect(arrival.mobileCta).toBe(1);
+    expect(arrival.cta).toBeLessThan(1);
+    expect(getIntroProgress(600, 800).mobileCta).toBe(1);
+    expect(getIntroProgress(800, 800).mobileCta).toBe(1);
+  });
 });

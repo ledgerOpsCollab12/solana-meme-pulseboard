@@ -1,4 +1,4 @@
-- [ ] Review all four recordings, remove every per-phrase voice acceleration, extend caption holds to fit unmodified approved narration, verify and replace all page assets.
+- [x] Review all four recordings, remove every per-phrase voice acceleration, extend caption holds to fit unmodified approved narration, verify and replace all page assets.
 - [x] Applied clarification to both notifications and bot/human: retained corrected notifications (17.22s), extended bot/human caption holds to 19.42s and reused complete approved Charon narration at natural speed with quiet music. Verified both videos through their endings in the page, decoded audio, complete bot/human transcript, sampled all frames, no runtime/build errors and 12 tests.
 - [x] Verified supplied Wallet Tour plays under the classification title; corrected consistency narration with complete phrase boundaries, narrated Best/Worst trade and replaced/extended closing caption (32.03s); extended notifications to 17.22s. Verified output transcripts, ending frames, in-page audio/full playback, no runtime errors, build OK and 12 tests.
 - [x] Synchronize approved Charon narration and quiet energetic instrumental music to all four final uploaded edits; replace hero, consistency, bot/human and notifications recordings. Verified unchanged original MP4 video streams, complete in-page playback/audio, visible desktop/mobile autoplay, no overflow/runtime errors, build OK and 12 playback/framing/journey tests.
@@ -91,4 +91,7 @@
 - [x] Strong swipes stop on each problem slide, the first and last video; longer slide scroll; phone menu button; phone opening stacked without video handoff.
 - [x] Added narrated tokens video to tool 4 (same Charon speed, retimed captions, quiet music).
 - [x] Dec 3 batch: no title-only opening; logos fly from road into full-width strip; top shade; phone menu tracker button; phone Upcoming guide under menu; road logos +60%; Restart on tool videos; bot/human moved to tool 4.
-- [ ] Phone first-video layout: mockup 15 delivered, awaiting approval.
+- [x] Phone first-video layout: mockup 15 approved and applied without cropping the recording.
+- [x] Deliver an unapplied phone spacing mockup with clearer title, benefits, video and CTA separation.
+- [x] Pin the phone CTA after product arrival, raise the separate AMM strip by 20svh in document flow, and make road icons non-overlapping with miniature smooth entrances; verified mobile/desktop, 98 tests and build OK.
+- [ ] Apply the phone spacing mockup only after Patricio approves the proposal.

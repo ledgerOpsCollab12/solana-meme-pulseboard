@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { getProtocolAssembly, PROTOCOLS } from "@/lib/protocol-assembly";
+import { getProtocolAssembly, getRoadProtocolMarks, PROTOCOLS } from "@/lib/protocol-assembly";
 
 // Perspective signal landscape: illustrative only, with no market-data requests.
 export function SignalNetwork() {
@@ -93,18 +93,20 @@ export function SignalNetwork() {
       });
       // Protocol marks ride the road (60% larger) until the strip arrives; then the strip's own
       // images take off from each mark's road position and settle straight into their slots.
-      const lanesOf = [-1.25, .85, -.5, 1.5, -.95, .35, 1.1, -.7, .6, -1.6, .2, 1.7];
       if (assembly <= 0) frozenTime = time;
       const roadTime = assembly > 0 ? frozenTime : time;
+      const roadMarks = getRoadProtocolMarks(roadTime, width, height);
       const roadPoint = (i: number) => {
-        const depth = .09 + ((roadTime * .045 + i * .137) % .91);
-        return { depth, point: project(lanesOf[i] ?? 0, depth), size: (12 + depth * depth * 44) * 1.6 };
+        const mark = roadMarks[i];
+        if (!mark) return { point: { x: 0, y: 0 }, size: 0, opacity: 0 };
+        return { point: { x: mark.x, y: mark.y }, size: mark.size, opacity: mark.opacity };
       };
       if (assembly <= 0) logos.forEach((_, i) => {
         const image = sprites[i];
         if (!image) return;
-        const { depth, point, size } = roadPoint(i);
-        context.globalAlpha = Math.min(1, depth * 1.2);
+        const { point, size, opacity } = roadPoint(i);
+        if (opacity <= 0) return;
+        context.globalAlpha = opacity;
         context.drawImage(image, point.x - size / 2, point.y - size / 2, size, size);
       });
       if (images && items && (assembling || (assembly === 1 && flying))) {

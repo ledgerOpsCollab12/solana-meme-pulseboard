@@ -102,7 +102,8 @@ export function ScrollIntro() {
       }
       const ready = String(motion.matches || state.content >= 0.5);
       if (iface && iface.dataset["presentationReady"] !== ready) iface.dataset["presentationReady"] = ready;
-      write(button, "--cta-y", `${Math.round(start + (end - start) * state.cta)}px`);
+      const ctaProgress = mobile.matches ? state.mobileCta : state.cta;
+      write(button, "--cta-y", `${Math.round(start + (end - start) * ctaProgress)}px`);
       write(section, "--intro-opacity", `${round(state.titleOpacity)}`);
       write(section, "--intro-scale", `${round(1 + state.progress * 0.06)}`);
       write(section, "--shell-opacity", `${round(state.shell)}`);

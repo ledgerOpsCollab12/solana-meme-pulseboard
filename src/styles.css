@@ -907,7 +907,7 @@ body { overflow-x: clip; }
 }
 @media (max-width: 767px) {
   .horizon-intro:has(.integrated-interface) .holo-sticky { height: max(100svh, 1360px); }
-  .horizon-journey .horizon-intro:has(.integrated-interface) { height: calc(max(100svh, 1360px) + 180svh); }
+  .horizon-journey .horizon-intro:has(.integrated-interface) { height: calc(max(100svh, 1360px) + 160svh); }
   .integrated-composition .holo-copy { display: flex; gap: 12px; }
   .horizon-intro .integrated-composition .holo-copy h2 { font-size: 1.65rem; }
   .horizon-intro .integrated-composition .holo-glass p { font-size: .72rem; }

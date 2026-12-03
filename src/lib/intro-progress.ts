@@ -11,5 +11,7 @@ export function getIntroProgress(scroll: number, distance: number) {
     content: stage(0.22, 0.78),
     facts: stage(0.64, 0.95),
     cta: ease(progress),
+    // On phones the CTA settles with the product shell, then remains fixed until release.
+    mobileCta: stage(0.12, 0.52),
   };
 }
