@@ -9,9 +9,9 @@ import { Button } from "@/components/ui/button";
 
 import { SiteFooter } from "@/components/site-footer";
 import { UpcomingPage } from "@/components/upcoming/upcoming-page";
-import filterVideo from "@/assets/filter-final-dec03.mp4.asset.json";
+import filterVideo from "@/assets/filter-complete-narration-dec03.mp4.asset.json";
 import botVideo from "@/assets/bot-final-dec03.mp4.asset.json";
-import alertsVideo from "@/assets/alerts-final-dec03.mp4.asset.json";
+import alertsVideo from "@/assets/alerts-complete-narration-dec03.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
