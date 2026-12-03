@@ -2,9 +2,9 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NarratedWalletVideo } from "@/components/narrated-wallet-video";
-import heroMp4 from "@/assets/hero-uniform-voice-dec03.mp4.asset.json";
-import heroWebm from "@/assets/hero-uniform-voice-dec03.webm.asset.json";
-import heroPoster from "@/assets/hero-uniform-voice-dec03-poster.jpg.asset.json";
+import heroMp4 from "@/assets/hero-connected-voice.mp4.asset.json";
+import heroWebm from "@/assets/hero-connected-voice.webm.asset.json";
+import heroPoster from "@/assets/hero-connected-voice-poster.jpg.asset.json";
 import recordingTiming from "@/lib/recording-timing.json";
 const NARRATED_RECORDING = {
   mp4: heroMp4.url,

@@ -87,3 +87,4 @@
 - [x] Replaced the problem-stage headline with the whale/bot/fake-volume statement, gave stage 2 its full-width "Proof of pnl" title and stage 4 its own left title, added the stage-1 lead line and removed stage-2 body text; verified desktop/mobile/reduced motion.
 - [x] Upward return through the opening slides naturally (one viewport), recording handoff and road animation lightened to reduce stutter (Dec 1)
 - [x] Rebuilt all four narrated videos from the uploads with one natural voice speed: scenes pause on each text until its line finishes (+0.5 s), timing manifest drives the hero CTA ending; only the replaced closing line of the filter video comes from a separate take and was slowed slightly to match.
+- [x] Re-recorded each video's narration as one connected, slightly faster Charon take and retimed the footage so each text lasts as long as its line, with short transitions between texts.

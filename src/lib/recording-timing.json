@@ -1,366 +1,246 @@
 {
   "hero": {
-    "duration": 87.083,
+    "duration": 60.628,
     "cues": [
       {
         "text": "We analyze the transactions of ALL active wallets trading memecoins on the Solana blockchain to give you the top performers",
-        "start": 0.12,
-        "end": 8.109,
-        "captionEnd": 8.683,
-        "tempo": 1.0,
-        "sourceDuration": 7.989
+        "start": 0.0,
+        "end": 7.43,
+        "captionStart": 0,
+        "captionEnd": 7.524,
+        "tempo": 1
       },
       {
         "text": "Watch the wallets with the highest P&L",
-        "start": 10.353,
-        "end": 12.941,
-        "captionEnd": 13.5,
-        "tempo": 1.0,
-        "sourceDuration": 2.588
+        "start": 8.184,
+        "end": 10.172,
+        "captionStart": 8.184,
+        "captionEnd": 10.282,
+        "tempo": 1
       },
       {
         "text": "And more data to view their quality, for example",
-        "start": 14.17,
-        "end": 17.304,
-        "captionEnd": 17.867,
-        "tempo": 1.0,
-        "sourceDuration": 3.134
+        "start": 10.542,
+        "end": 13.06,
+        "captionStart": 10.542,
+        "captionEnd": 13.06,
+        "tempo": 1
       },
       {
         "text": "This wallet has a big P&L",
-        "start": 18.537,
-        "end": 21.21,
-        "captionEnd": 21.783,
-        "tempo": 1.0,
-        "sourceDuration": 2.673
+        "start": 13.32,
+        "end": 15.117,
+        "captionStart": 13.32,
+        "captionEnd": 15.304,
+        "tempo": 1
       },
       {
         "text": "But the win rate is very low, also the number of trades is very large which makes it hard to follow correctly",
-        "start": 22.453,
-        "end": 29.458,
-        "captionEnd": 30.033,
-        "tempo": 1.0,
-        "sourceDuration": 7.005
+        "start": 15.564,
+        "end": 21.352,
+        "captionStart": 15.564,
+        "captionEnd": 21.546,
+        "tempo": 1
       },
       {
         "text": "Use the filters above to sort wallets with better quality",
-        "start": 30.453,
-        "end": 34.199,
-        "captionEnd": 34.767,
-        "tempo": 1.0,
-        "sourceDuration": 3.746
+        "start": 21.706,
+        "end": 24.512,
+        "captionStart": 21.706,
+        "captionEnd": 24.812,
+        "tempo": 1
       },
       {
         "text": "So, want to see active wallets in the last hour sorted by those with the highest win rate?",
-        "start": 35.187,
-        "end": 40.739,
-        "captionEnd": 41.3,
-        "tempo": 1.0,
-        "sourceDuration": 5.552
+        "start": 24.972,
+        "end": 29.383,
+        "captionStart": 24.972,
+        "captionEnd": 29.519,
+        "tempo": 1
       },
       {
         "text": "This wallet has a good P&L and an excellent win rate",
-        "start": 41.97,
-        "end": 46.045,
-        "captionEnd": 46.617,
-        "tempo": 1.0,
-        "sourceDuration": 4.075
+        "start": 29.779,
+        "end": 33.071,
+        "captionStart": 29.779,
+        "captionEnd": 33.253,
+        "tempo": 1
       },
       {
         "text": "But even though it's up over the last hour, it's still down since we started tracking it on September 8, 2026",
-        "start": 48.037,
-        "end": 55.578,
-        "captionEnd": 56.15,
-        "tempo": 1.0,
-        "sourceDuration": 7.541
+        "start": 33.813,
+        "end": 39.632,
+        "captionStart": 33.813,
+        "captionEnd": 39.918,
+        "tempo": 1
       },
       {
         "text": "This wallet also has a good P&L",
-        "start": 56.57,
-        "end": 59.073,
-        "captionEnd": 59.633,
-        "tempo": 1.0,
-        "sourceDuration": 2.503
+        "start": 40.078,
+        "end": 42.097,
+        "captionStart": 40.078,
+        "captionEnd": 42.097,
+        "tempo": 1
       },
       {
         "text": "And it's also up since we started tracking it",
-        "start": 60.803,
-        "end": 63.449,
-        "captionEnd": 64.017,
-        "tempo": 1.0,
-        "sourceDuration": 2.646
+        "start": 42.557,
+        "end": 44.765,
+        "captionStart": 42.557,
+        "captionEnd": 45.026,
+        "tempo": 1
       },
       {
         "text": "Like this wallet? Track its trades in real time to see how it behaves",
-        "start": 64.937,
-        "end": 69.698,
-        "captionEnd": 70.267,
-        "tempo": 1.0,
-        "sourceDuration": 4.761
+        "start": 45.386,
+        "end": 49.038,
+        "captionStart": 45.386,
+        "captionEnd": 49.209,
+        "tempo": 1
       },
       {
         "text": "Get alerts in real time",
-        "start": 70.937,
-        "end": 72.818,
-        "captionEnd": 73.383,
-        "tempo": 1.0,
-        "sourceDuration": 1.881
+        "start": 49.469,
+        "end": 50.95,
+        "captionStart": 49.469,
+        "captionEnd": 51.091,
+        "tempo": 1
       },
       {
         "text": "View the token address, quantity and the exact time of the transaction",
-        "start": 74.053,
-        "end": 78.917,
-        "captionEnd": 79.483,
-        "tempo": 1.0,
-        "sourceDuration": 4.864
+        "start": 51.351,
+        "end": 55.014,
+        "captionStart": 51.351,
+        "captionEnd": 55.179,
+        "tempo": 1
       },
       {
         "text": "To view all functionalities and real-time data, access the live tracker",
-        "start": 80.653,
-        "end": 85.584,
-        "captionEnd": 86.233,
-        "tempo": 1.0,
-        "sourceDuration": 4.931
+        "start": 55.639,
+        "end": 59.328,
+        "captionStart": 55.639,
+        "captionEnd": 60.628,
+        "tempo": 1
       }
     ],
-    "holds": [
-      {
-        "sourceTime": 2.0,
-        "seconds": 1.9833333333333332
-      },
-      {
-        "sourceTime": 9.25,
-        "seconds": 1.8166666666666667
-      },
-      {
-        "sourceTime": 11.25,
-        "seconds": 2.3666666666666667
-      },
-      {
-        "sourceTime": 13.75,
-        "seconds": 1.1666666666666665
-      },
-      {
-        "sourceTime": 18.75,
-        "seconds": 2.75
-      },
-      {
-        "sourceTime": 23.5,
-        "seconds": 0.7333333333333334
-      },
-      {
-        "sourceTime": 26.75,
-        "seconds": 2.533333333333333
-      },
-      {
-        "sourceTime": 29.75,
-        "seconds": 2.5666666666666664
-      },
-      {
-        "sourceTime": 37.0,
-        "seconds": 2.283333333333333
-      },
-      {
-        "sourceTime": 39.25,
-        "seconds": 1.7333333333333332
-      },
-      {
-        "sourceTime": 41.5,
-        "seconds": 1.6333333333333333
-      },
-      {
-        "sourceTime": 45.0,
-        "seconds": 2.0
-      },
-      {
-        "sourceTime": 48.5,
-        "seconds": 1.1166666666666667
-      },
-      {
-        "sourceTime": 54.0,
-        "seconds": 0.35
-      },
-      {
-        "sourceTime": 61.18333333333334,
-        "seconds": 0.85
-      }
-    ],
-    "endingStart": 80.553
+    "endingStart": 55.639
   },
   "filter": {
-    "duration": 37.783,
+    "duration": 27.269,
     "cues": [
       {
         "text": "Know if you are following a profitable account since we started tracking it on September 8th, 2026.",
-        "start": 0.12,
-        "end": 7.03,
-        "captionEnd": 7.6,
-        "tempo": 1.0,
-        "sourceDuration": 6.91
+        "start": 0.0,
+        "end": 6.058,
+        "captionStart": 0,
+        "captionEnd": 6.358,
+        "tempo": 1
       },
       {
         "text": "This other one hasn't been consistent, although it has a positive P&L in the selected timeframe.",
-        "start": 8.77,
-        "end": 15.296,
-        "captionEnd": 15.867,
-        "tempo": 1.0,
-        "sourceDuration": 6.527
+        "start": 6.818,
+        "end": 12.278,
+        "captionStart": 6.818,
+        "captionEnd": 12.578,
+        "tempo": 1
       },
       {
         "text": "Watch the win rate of each wallet",
-        "start": 17.287,
-        "end": 19.289,
-        "captionEnd": 19.85,
-        "tempo": 1.0,
-        "sourceDuration": 2.002
+        "start": 13.138,
+        "end": 15.155,
+        "captionStart": 13.138,
+        "captionEnd": 15.155,
+        "tempo": 1
       },
       {
         "text": "and other data of the quality of each wallet, such as ROI",
-        "start": 20.77,
-        "end": 25.137,
-        "captionEnd": 25.7,
-        "tempo": 1.0,
-        "sourceDuration": 4.367
+        "start": 15.515,
+        "end": 19.555,
+        "captionStart": 15.515,
+        "captionEnd": 19.555,
+        "tempo": 1
       },
       {
         "text": "Capital invested",
-        "start": 26.37,
-        "end": 27.5,
-        "captionEnd": 28.067,
-        "tempo": 1.0,
-        "sourceDuration": 1.13
+        "start": 19.815,
+        "end": 20.811,
+        "captionStart": 19.815,
+        "captionEnd": 20.989,
+        "tempo": 1
       },
       {
         "text": "Best trade",
-        "start": 28.737,
-        "end": 29.678,
-        "captionEnd": 30.25,
-        "tempo": 1.0,
-        "sourceDuration": 0.941
+        "start": 21.249,
+        "end": 22.075,
+        "captionStart": 21.249,
+        "captionEnd": 22.075,
+        "tempo": 1
       },
       {
         "text": "Worst trade",
-        "start": 30.92,
-        "end": 31.894,
-        "captionEnd": 32.467,
-        "tempo": 1.0,
-        "sourceDuration": 0.974
+        "start": 22.335,
+        "end": 23.111,
+        "captionStart": 22.335,
+        "captionEnd": 23.362,
+        "tempo": 1
       },
       {
         "text": "You can also sort them according to those quality metrics",
-        "start": 32.887,
-        "end": 36.279,
-        "captionEnd": 36.85,
-        "tempo": 0.85,
-        "sourceDuration": 2.884
-      }
-    ],
-    "holds": [
-      {
-        "sourceTime": 5.5,
-        "seconds": 1.65
-      },
-      {
-        "sourceTime": 12.0,
-        "seconds": 1.7666666666666666
-      },
-      {
-        "sourceTime": 15.25,
-        "seconds": 0.9833333333333334
-      },
-      {
-        "sourceTime": 18.5,
-        "seconds": 2.1
-      },
-      {
-        "sourceTime": 20.5,
-        "seconds": 0.6166666666666667
-      },
-      {
-        "sourceTime": 21.5,
-        "seconds": 1.4333333333333333
-      },
-      {
-        "sourceTime": 23.0,
-        "seconds": 0.4666666666666667
-      },
-      {
-        "sourceTime": 26.75,
-        "seconds": 0.8
-      },
-      {
-        "sourceTime": 27.016666333333333,
-        "seconds": 0.9333333333333333
+        "start": 23.522,
+        "end": 25.969,
+        "captionStart": 23.522,
+        "captionEnd": 27.269,
+        "tempo": 1
       }
     ]
   },
   "bot": {
-    "duration": 18.033,
+    "duration": 14.582,
     "cues": [
       {
         "text": "We assign a classification of possible bot & human behaviour",
-        "start": 0.12,
-        "end": 4.576,
-        "captionEnd": 5.15,
-        "tempo": 1.0,
-        "sourceDuration": 4.456
+        "start": 0.0,
+        "end": 4.094,
+        "captionStart": 0,
+        "captionEnd": 4.269,
+        "tempo": 1
       },
       {
         "text": "Watch the number of trades, capital invested and number of tokens bought in a selected time frame to see if it is an account with bot-like or human-like activity",
-        "start": 6.07,
-        "end": 16.535,
-        "captionEnd": 17.1,
-        "tempo": 1.0,
-        "sourceDuration": 10.465
-      }
-    ],
-    "holds": [
-      {
-        "sourceTime": 2.5,
-        "seconds": 1.2
-      },
-      {
-        "sourceTime": 15.5,
-        "seconds": 0.08333333333333333
-      },
-      {
-        "sourceTime": 15.800000333333333,
-        "seconds": 0.9333333333333333
+        "start": 4.629,
+        "end": 13.282,
+        "captionStart": 4.629,
+        "captionEnd": 14.582,
+        "tempo": 1
       }
     ]
   },
   "alerts": {
-    "duration": 15.833,
+    "duration": 11.155,
     "cues": [
       {
         "text": "Liked a wallet?",
-        "start": 0.12,
-        "end": 0.956,
-        "captionEnd": 1.7,
-        "tempo": 1.0,
-        "sourceDuration": 0.836
+        "start": 0.0,
+        "end": 1.64,
+        "captionStart": 0,
+        "captionEnd": 1.64,
+        "tempo": 1
       },
       {
         "text": "Track its trades and receive real time notifications",
-        "start": 2.37,
-        "end": 5.748,
-        "captionEnd": 6.317,
-        "tempo": 1.0,
-        "sourceDuration": 3.378
+        "start": 1.9,
+        "end": 4.618,
+        "captionStart": 1.9,
+        "captionEnd": 4.804,
+        "tempo": 1
       },
       {
         "text": "See their orders in real time, with token address, quantity, and date and time",
-        "start": 7.487,
-        "end": 13.339,
-        "captionEnd": 15.567,
-        "tempo": 1.0,
-        "sourceDuration": 5.852
-      }
-    ],
-    "holds": [
-      {
-        "sourceTime": 3.25,
-        "seconds": 1.1166666666666667
+        "start": 5.264,
+        "end": 9.855,
+        "captionStart": 5.264,
+        "captionEnd": 11.155,
+        "tempo": 1
       }
     ]
   }
