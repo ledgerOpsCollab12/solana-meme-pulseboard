@@ -1802,10 +1802,11 @@ body { overflow-x: clip; }
 .tool-video { position:relative; }
 .tool-restart { position:absolute; top:10px; right:10px; z-index:2; }
 
-/* Problem slides: larger left titles and one shared flare-shaped divider */
-.pb-heading h2 { font-size:60px; border-right:0; }
-.pb-heading--big h2 { font-size:92px; }
-.pb-problems { position:relative; }
-.pb-main:not(.pb-main--wide) .pb-problems::before { content:""; position:absolute; left:0; top:50%; width:3px; height:46%; transform:translate(-50%,-50%); border-radius:999px; background:linear-gradient(to bottom, transparent, color-mix(in oklab, var(--primary) 35%, transparent) 25%, var(--primary) 50%, color-mix(in oklab, var(--primary) 35%, transparent) 75%, transparent); clip-path:polygon(50% 0, 100% 50%, 50% 100%, 0 50%); width:4px; }
-@media (max-width: 1023px) { .pb-heading h2 { font-size:42px; } .pb-heading--big h2 { font-size:70px; } }
-@media (max-width: 767px) { .pb-heading h2 { font-size:36px; } .pb-heading--big h2 { font-size:38px; } .pb-main:not(.pb-main--wide) .pb-problems::before { display:none; } }
+/* Problem slides: larger left titles on desktop and tablet only */
+@media (min-width: 1024px) { .pb-heading h2 { font-size:68px; } .pb-heading--big h2 { font-size:96px; } }
+@media (min-width: 768px) and (max-width: 1023px) { .pb-heading h2 { font-size:46px; } .pb-heading--big h2 { font-size:72px; } }
+@media (max-width: 767px) {
+  .site-nav-bar { display:grid; grid-template-columns:40px 1fr 40px; }
+  .site-nav-quick { grid-column:2; justify-self:center; }
+  .site-nav-toggle { grid-column:3; }
+}
