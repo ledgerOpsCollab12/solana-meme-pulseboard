@@ -2,14 +2,15 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NarratedWalletVideo } from "@/components/narrated-wallet-video";
-import heroMp4 from "@/assets/hero-final-dec03.mp4.asset.json";
-import heroWebm from "@/assets/hero-final-dec03.webm.asset.json";
-import heroPoster from "@/assets/hero-final-dec03-poster.jpg.asset.json";
+import heroMp4 from "@/assets/hero-uniform-voice-dec03.mp4.asset.json";
+import heroWebm from "@/assets/hero-uniform-voice-dec03.webm.asset.json";
+import heroPoster from "@/assets/hero-uniform-voice-dec03-poster.jpg.asset.json";
+import recordingTiming from "@/lib/recording-timing.json";
 const NARRATED_RECORDING = {
   mp4: heroMp4.url,
   webm: heroWebm.url,
   poster: heroPoster.url,
-  endingStart: 54.97,
+  endingStart: recordingTiming.hero.endingStart,
 } as const;
 import { createIntroScrollState, stepIntroScroll, type IntroScrollState } from "@/lib/forward-intro";
 import { getFocusedVideoTransform, type VideoFocusGeometry } from "@/lib/video-focus";
