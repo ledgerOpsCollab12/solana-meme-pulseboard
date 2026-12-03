@@ -1767,7 +1767,7 @@ body { overflow-x: clip; }
 @media (prefers-reduced-motion: no-preference) and (max-width: 767px) {
   .horizon-intro.editorial-product-intro .holo-sticky { height:100svh; min-height:640px; }
   .horizon-journey .editorial-product-intro { height:calc(max(100svh,640px) + 160svh); }
-  .horizon-intro.editorial-product-intro .holo-product.optical-product { inset:48px 16px auto; height:auto; }
+  .horizon-intro.editorial-product-intro .holo-product.optical-product { inset:60px 16px auto; height:auto; }
   .editorial-product-intro .optical-composition { display:flex; flex-direction:column; gap:14px; height:auto; }
   .editorial-product-intro .optical-composition .holo-copy { position:relative; top:auto; left:auto; right:auto; width:100%; height:auto; translate:none; gap:10px; opacity:var(--shell-opacity,0); }
   .editorial-product-intro .optical-composition .holo-copy .ef-tag { display:none; }
@@ -1801,3 +1801,11 @@ body { overflow-x: clip; }
 /* Road logos 60% larger. */
 .tool-video { position:relative; }
 .tool-restart { position:absolute; top:10px; right:10px; z-index:2; }
+
+/* Problem slides: larger left titles and one shared flare-shaped divider */
+.pb-heading h2 { font-size:60px; border-right:0; }
+.pb-heading--big h2 { font-size:92px; }
+.pb-problems { position:relative; }
+.pb-main:not(.pb-main--wide) .pb-problems::before { content:""; position:absolute; left:0; top:50%; width:3px; height:46%; transform:translate(-50%,-50%); border-radius:999px; background:linear-gradient(to bottom, transparent, color-mix(in oklab, var(--primary) 35%, transparent) 25%, var(--primary) 50%, color-mix(in oklab, var(--primary) 35%, transparent) 75%, transparent); clip-path:polygon(50% 0, 100% 50%, 50% 100%, 0 50%); width:4px; }
+@media (max-width: 1023px) { .pb-heading h2 { font-size:42px; } .pb-heading--big h2 { font-size:70px; } }
+@media (max-width: 767px) { .pb-heading h2 { font-size:36px; } .pb-heading--big h2 { font-size:38px; } .pb-main:not(.pb-main--wide) .pb-problems::before { display:none; } }

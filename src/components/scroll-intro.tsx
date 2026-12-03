@@ -51,6 +51,11 @@ export function ScrollIntro() {
       const height = scene?.offsetHeight ?? window.innerHeight;
       const top = section.getBoundingClientRect().top + window.scrollY;
       const start = Math.min(window.innerHeight * 0.73, window.innerHeight - button.offsetHeight - 32);
+      // Phones: the live CTA sits right under the full-size recording instead of the screen bottom.
+      if (slot && product) {
+        slot.style.top = mobile.matches ? `${product.offsetTop + product.offsetHeight + 18}px` : "";
+        slot.style.bottom = mobile.matches ? "auto" : "";
+      }
       const end = slot && scene && slot.offsetParent ? slot.offsetTop : start;
       layout = { top, distance: section.offsetHeight - height, height, start, end };
       // The recording keeps its final layout; the unfocused framing is a transform of it, so the
