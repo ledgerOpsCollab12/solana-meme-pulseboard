@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, RotateCcw, Video } from "lucide-react";
+import { ArrowDown, RotateCcw, Video, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getToolJourneyPhase, getToolPhaseOffset, WALLET_TOOLS } from "@/lib/tool-journey";
 import { createScrollGate } from "@/lib/scroll-gate";
@@ -10,6 +10,21 @@ export function EditorialSolutions({ videoUrls }: { videoUrls: (string | undefin
   const [phase, setPhase] = useState(0);
   const [reduced, setReduced] = useState(false);
   const [inView, setInView] = useState(false);
+  // Sound is on by default; if the browser forces muted autoplay, the first tap/key turns it back on.
+  const [muted, setMuted] = useState(false);
+  const mutedRef = useRef(false);
+  const applyMuted = (value: boolean) => { mutedRef.current = value; setMuted(value); recordings.current.forEach(v => { if (v) v.muted = value; }); };
+  useEffect(() => {
+    const unmute = (event: Event) => {
+      if (!mutedRef.current || (event.target as HTMLElement | null)?.closest?.(".tool-mute")) return;
+      applyMuted(false);
+      recordings.current.forEach(v => { if (v && !v.paused) void v.play().catch(() => {}); });
+    };
+    window.addEventListener("pointerdown", unmute, { capture: true });
+    window.addEventListener("touchend", unmute, { capture: true });
+    window.addEventListener("keydown", unmute, { capture: true });
+    return () => { window.removeEventListener("pointerdown", unmute, true); window.removeEventListener("touchend", unmute, true); window.removeEventListener("keydown", unmute, true); };
+  }, []);
   const gate = useRef<ReturnType<typeof createScrollGate> | null>(null);
   useEffect(() => {
     const element = area.current;
@@ -70,7 +85,7 @@ export function EditorialSolutions({ videoUrls }: { videoUrls: (string | undefin
     recordings.current.forEach((video, index) => {
       if (!video) return;
       // Try narrated playback first; browsers that block audible autoplay fall back to muted.
-      if (phase === index && inView && !reduced) void video.play().catch(() => { video.muted = true; return video.play(); }).catch(() => {});
+      if (phase === index && inView && !reduced) { video.muted = mutedRef.current; void video.play().catch(() => { video.muted = true; mutedRef.current = true; setMuted(true); return video.play(); }).catch(() => {}); }
       else video.pause();
     });
   }, [phase, inView, reduced]);
@@ -91,7 +106,7 @@ export function EditorialSolutions({ videoUrls }: { videoUrls: (string | undefin
           <p className="tool-caption"><span>{tool.n} / 04</span>{tool.label}</p>
           <div className="tool-focus">
             <div className="tool-video">
-              {videoUrls[index] ? <><video ref={el => { recordings.current[index] = el; }} src={videoUrls[index]} loop playsInline controls preload="metadata" aria-label={`Video: ${tool.label}`}/><Button type="button" variant="outline" size="sm" className="tool-restart bg-background/90 text-foreground hover:bg-background" aria-label={`Restart ${tool.label} video`} onClick={() => { const video = recordings.current[index]; if (!video) return; video.currentTime = 0; void video.play().catch(() => {}); }}><RotateCcw/> Restart</Button></> : <div className="tool-video-pending"><Video aria-hidden="true"/><span>Video coming soon</span></div>}
+              {videoUrls[index] ? <><video ref={el => { recordings.current[index] = el; }} src={videoUrls[index]} loop playsInline controls preload="metadata" aria-label={`Video: ${tool.label}`}/><Button type="button" variant="outline" size="sm" className="tool-restart bg-background/90 text-foreground hover:bg-background" aria-label={`Restart ${tool.label} video`} onClick={() => { const video = recordings.current[index]; if (!video) return; video.currentTime = 0; void video.play().catch(() => {}); }}><RotateCcw/> Restart</Button><Button type="button" variant="outline" size="icon" className="tool-mute bg-background/90 text-foreground hover:bg-background" aria-label={muted ? "Turn sound on" : "Mute"} title={muted ? "Turn sound on" : "Mute"} onClick={e => { e.stopPropagation(); applyMuted(!muted); }}>{muted ? <VolumeX/> : <Volume2/>}</Button></> : <div className="tool-video-pending"><Video aria-hidden="true"/><span>Video coming soon</span></div>}
             </div>
             <h3><span className="tool-bullet" aria-hidden="true"/><span>{tool.lines.map((line, i) => <span key={line} className={i === 2 ? "text-primary" : undefined}>{line}</span>)}</span></h3>
           </div>
