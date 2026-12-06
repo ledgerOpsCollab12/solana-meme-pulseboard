@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Code2, Menu, MessageSquare, Sparkles, X } from "lucide-react";
 import { RequestForm } from "@/components/request-form";
 import { PROGRAM_URL } from "@/lib/request-schema";
@@ -68,11 +68,23 @@ function OriginalCtaStrip({ idx, title, text, href = PROGRAM_URL, label = "Open 
 
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [navStuck, setNavStuck] = useState(false);
+  const navSentinel = useRef<HTMLDivElement>(null);
+  // The iPhone cover above the menu exists only while the menu is pinned to the top;
+  // otherwise it would paint over the first video as the menu scrolls up.
+  useEffect(() => {
+    const sentinel = navSentinel.current;
+    if (!sentinel) return;
+    const observer = new IntersectionObserver(([entry]) => { if (entry) setNavStuck(!entry.isIntersecting && entry.boundingClientRect.top < 0); });
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <main className="landing-main mx-auto max-w-[1360px] px-5 lg:px-10">
       <ScrollIntro />
-      <nav className="site-nav" aria-label="Main navigation" data-open={menuOpen}>
+      <div ref={navSentinel} className="site-nav-sentinel" aria-hidden="true" />
+      <nav className="site-nav" aria-label="Main navigation" data-open={menuOpen} data-stuck={navStuck}>
         <div className="site-nav-bar">
           <Button asChild className="nav-tracker site-nav-quick"><a href={PROGRAM_URL} target="_blank" rel="noopener noreferrer">Open the live tracker <ArrowUpRight /></a></Button>
           <Button type="button" variant="outline" size="icon" className="site-nav-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="site-nav-actions" onClick={() => setMenuOpen(o => !o)}>{menuOpen ? <X /> : <Menu />}</Button>

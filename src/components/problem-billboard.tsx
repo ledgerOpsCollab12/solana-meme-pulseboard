@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getBillboardOffset, getBillboardStage } from "@/lib/billboard-progress";
-import { createScrollGate, getNextJourneyStage } from "@/lib/scroll-gate";
+import { registerStageSection } from "@/lib/stage-scroll";
 
 type Problem = {
   n: string;
@@ -20,7 +20,7 @@ export function ProblemBillboard({ problems }: { problems: Problem[] }) {
   const section = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const [reduced, setReduced] = useState(false);
-  const gate = useRef<ReturnType<typeof createScrollGate> | null>(null);
+  const glide = useRef<((top: number) => void) | null>(null);
   const navHeight = () => document.querySelector<HTMLElement>(".site-nav")?.offsetHeight ?? 100;
   useEffect(() => {
     const element = section.current;
@@ -29,46 +29,38 @@ export function ProblemBillboard({ problems }: { problems: Problem[] }) {
     const syncMotion = () => setReduced(motion.matches);
     syncMotion();
     motion.addEventListener("change", syncMotion);
-    const scrollGate = createScrollGate();
-    gate.current = scrollGate;
-    let previous = -1;
-    let heldStage = -1;
-    let previousScroll: number | null = null;
+    const measure = () => {
+      const scene = element.querySelector<HTMLElement>(".pb-scene");
+      if (!scene) return null;
+      const top = window.scrollY + element.getBoundingClientRect().top - navHeight();
+      return { top, distance: element.offsetHeight - scene.offsetHeight };
+    };
+    // Gestures glide one slide at a time through the shared stepper (same feel as the tools).
+    const stepper = registerStageSection(() => {
+      const box = measure();
+      if (!box) return null;
+      return { offsets: problems.map((_, index) => box.top + getBillboardOffset(index, box.distance, problems.length)), end: box.top + box.distance };
+    });
+    glide.current = stepper.glideTo;
     let frame = 0;
     const update = () => {
       frame = 0;
-      const scene = element.querySelector<HTMLElement>(".pb-scene");
-      if (!scene) return;
-      const rect = element.getBoundingClientRect();
-      const distance = element.offsetHeight - scene.offsetHeight;
-      const scroll = navHeight() - rect.top;
-      if (scroll < -scene.offsetHeight || scroll > distance + scene.offsetHeight) heldStage = -1;
-      const rawStage = getBillboardStage(scroll, distance, problems.length);
-      // A distant anchor jump must not be captured by a section that is already offscreen.
-      const near = previousScroll !== null && previousScroll >= -scene.offsetHeight && previousScroll <= distance + scene.offsetHeight;
-      const stage = near ? getNextJourneyStage(rawStage, previous) : rawStage;
-      // Both four-stage sections advance one slide per gesture and hold at the same offsets.
-      if (near && previous !== -1 && stage !== previous && heldStage !== stage && !motion.matches) {
-        heldStage = stage;
-        scrollGate.hold(window.scrollY + rect.top - navHeight() + getBillboardOffset(stage, distance, problems.length));
-      }
-      previous = stage;
-      previousScroll = scroll;
-      setActive(stage);
+      const box = measure();
+      if (!box) return;
+      setActive(getBillboardStage(window.scrollY - box.top, box.distance, problems.length));
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    return () => { scrollGate.destroy(); cancelAnimationFrame(frame); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); motion.removeEventListener("change", syncMotion); };
-  }, [problems.length]);
+    return () => { stepper.unregister(); cancelAnimationFrame(frame); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); motion.removeEventListener("change", syncMotion); };
+  }, [problems]);
 
   const move = (stage: number) => {
     const element = section.current;
     const scene = element?.querySelector<HTMLElement>(".pb-scene");
     if (!element || !scene) return;
-    gate.current?.pause(1200);
-    window.scrollTo({ top: window.scrollY + element.getBoundingClientRect().top - navHeight() + getBillboardOffset(stage, element.offsetHeight - scene.offsetHeight, problems.length), behavior: reduced ? "instant" : "smooth" });
+    glide.current?.(window.scrollY + element.getBoundingClientRect().top - navHeight() + getBillboardOffset(stage, element.offsetHeight - scene.offsetHeight, problems.length));
   };
 
   const current = problems[active] ?? problems[0];
