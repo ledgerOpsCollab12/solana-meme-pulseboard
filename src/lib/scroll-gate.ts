@@ -22,6 +22,22 @@ export function isFreshWheel(delta: number, previousDelta: number) {
   return size >= 30 && size >= Math.abs(previousDelta);
 }
 
+/** A deliberate gesture after a quiet pause must pass without another extra wheel notch. */
+export function isNewScrollGesture(now: number, lockedAt: number, lastInput: number) {
+  return now - lockedAt >= 120 && now - lastInput >= GATE_QUIET_MS;
+}
+
+/** A strong gesture advances one stage; it cannot skip directly across several slides. */
+export function getNextJourneyStage(stage: number, previous: number) {
+  if (previous < 0 || stage === previous) return stage;
+  return previous + Math.sign(stage - previous);
+}
+
+/** Sub-pixel centering at stage zero is arrival, not another entry from the prior section. */
+export function isJourneyEntry(previousScroll: number | null, scroll: number) {
+  return previousScroll !== null && previousScroll < -2 && scroll >= 0;
+}
+
 export function createScrollGate() {
   let target: number | null = null;
   let lockedAt = 0;
@@ -31,7 +47,7 @@ export function createScrollGate() {
   let pausedUntil = 0;
   const release = (now: number, fresh = false) => {
     if (target === null) return;
-    if (isGateReleased(now, lockedAt, lastInput, touching) || (fresh && !touching && now - lockedAt >= GATE_MIN_HOLD_MS)) target = null;
+    if (isGateReleased(now, lockedAt, lastInput, touching) || isNewScrollGesture(now, lockedAt, lastInput) || (fresh && !touching && now - lockedAt >= GATE_MIN_HOLD_MS)) target = null;
   };
   // A new gesture after a quiet pause releases the gate before it counts as input.
   const input = () => { const now = performance.now(); release(now); lastInput = now; };

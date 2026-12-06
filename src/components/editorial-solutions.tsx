@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, RotateCcw, Video, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getToolJourneyPhase, getToolPhaseOffset, WALLET_TOOLS } from "@/lib/tool-journey";
-import { createScrollGate } from "@/lib/scroll-gate";
+import { createScrollGate, getNextJourneyStage, isJourneyEntry } from "@/lib/scroll-gate";
 
 export function EditorialSolutions({ videoUrls }: { videoUrls: (string | undefined)[] }) {
   const area = useRef<HTMLElement>(null);
@@ -46,6 +46,7 @@ export function EditorialSolutions({ videoUrls }: { videoUrls: (string | undefin
     gate.current = scrollGate;
     let previousScroll: number | null = null;
     let previousPhase = -1;
+    let heldPhase = -1;
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -55,13 +56,17 @@ export function EditorialSolutions({ videoUrls }: { videoUrls: (string | undefin
       const navHeight = nav?.offsetHeight ?? 100;
       const scroll = navHeight - rect.top;
       const distance = element.offsetHeight - scene.offsetHeight;
-      const next = getToolJourneyPhase(scroll, distance);
+      if (scroll < -2 || scroll > distance) heldPhase = -1;
+      const rawPhase = getToolJourneyPhase(scroll, distance);
+      const near = previousScroll !== null && previousScroll >= -scene.offsetHeight && previousScroll <= distance + scene.offsetHeight;
+      const entering = isJourneyEntry(previousScroll, scroll) && scroll <= distance;
+      const next = entering ? 0 : near ? getNextJourneyStage(rawPhase, previousPhase) : rawPhase;
       const sectionTop = window.scrollY + rect.top - navHeight;
       if (!motion.matches && previousScroll !== null) {
-        // Entering from the problems: a strong swipe stops on the first video.
-        if (previousScroll < 0 && scroll >= 0) scrollGate.hold(sectionTop + getToolPhaseOffset(0, distance));
-        // Reaching the last video: leaving needs a new swipe.
-        else if (next === 3 && previousPhase !== 3 && scroll > previousScroll) scrollGate.hold(sectionTop + getToolPhaseOffset(3, distance));
+        // Entering from the problems: even a multi-screen swipe stops on the first video.
+        if (entering && heldPhase !== 0) { heldPhase = 0; scrollGate.hold(sectionTop + getToolPhaseOffset(0, distance)); }
+        // Every video uses the same one-stage-per-gesture behavior as the problem slides.
+        else if (near && previousPhase !== -1 && next !== previousPhase && heldPhase !== next) { heldPhase = next; scrollGate.hold(sectionTop + getToolPhaseOffset(next, distance)); }
       }
       previousScroll = scroll;
       previousPhase = next;

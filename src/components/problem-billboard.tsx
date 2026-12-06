@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getBillboardOffset, getBillboardStage } from "@/lib/billboard-progress";
-import { createScrollGate } from "@/lib/scroll-gate";
+import { createScrollGate, getNextJourneyStage } from "@/lib/scroll-gate";
 
 type Problem = {
   n: string;
@@ -32,6 +32,8 @@ export function ProblemBillboard({ problems }: { problems: Problem[] }) {
     const scrollGate = createScrollGate();
     gate.current = scrollGate;
     let previous = -1;
+    let heldStage = -1;
+    let previousScroll: number | null = null;
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -39,10 +41,19 @@ export function ProblemBillboard({ problems }: { problems: Problem[] }) {
       if (!scene) return;
       const rect = element.getBoundingClientRect();
       const distance = element.offsetHeight - scene.offsetHeight;
-      const stage = getBillboardStage(navHeight() - rect.top, distance, problems.length);
-      // Each new slide holds the page until the swipe that reached it ends.
-      if (previous !== -1 && stage !== previous && !motion.matches) scrollGate.hold(window.scrollY + rect.top - navHeight() + getBillboardOffset(stage, distance, problems.length));
+      const scroll = navHeight() - rect.top;
+      if (scroll < -scene.offsetHeight || scroll > distance + scene.offsetHeight) heldStage = -1;
+      const rawStage = getBillboardStage(scroll, distance, problems.length);
+      // A distant anchor jump must not be captured by a section that is already offscreen.
+      const near = previousScroll !== null && previousScroll >= -scene.offsetHeight && previousScroll <= distance + scene.offsetHeight;
+      const stage = near ? getNextJourneyStage(rawStage, previous) : rawStage;
+      // Both four-stage sections advance one slide per gesture and hold at the same offsets.
+      if (near && previous !== -1 && stage !== previous && heldStage !== stage && !motion.matches) {
+        heldStage = stage;
+        scrollGate.hold(window.scrollY + rect.top - navHeight() + getBillboardOffset(stage, distance, problems.length));
+      }
       previous = stage;
+      previousScroll = scroll;
       setActive(stage);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };

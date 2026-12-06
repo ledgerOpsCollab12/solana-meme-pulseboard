@@ -94,5 +94,5 @@
 - [x] Phone first-video layout: mockup 15 approved and applied without cropping the recording.
 - [x] Deliver an unapplied phone spacing mockup with clearer title, benefits, video and CTA separation.
 - [x] Pin the phone CTA after product arrival, raise the separate AMM strip by 20svh in document flow, and make road icons non-overlapping with miniature smooth entrances; verified mobile/desktop, 98 tests and build OK.
-- [ ] Apply the phone spacing mockup only after Patricio approves the proposal.
 - [x] Applied the approved mobile spacing on the first video: more air between title, benefits, recording and live CTA, with the largest gap between benefits and recording; verified 390x844, 375x667 and 360x640 fit on one screen, desktop unchanged, build OK and 98 tests.
+- [x] Reduced phone hero decoding from 1080p60 to a content-identical 720p30 WebM/MP4 rendition, removed repeated road-animation layout reads, matched every stage offset/gesture in both four-stage sections, prevented offscreen/duplicate gate captures and verified every stage, strong-swipe entry, last-stage exit and complete 60.646s phone playback; 104 tests and build OK.

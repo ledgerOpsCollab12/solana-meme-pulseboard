@@ -19,8 +19,13 @@ export function SignalNetwork() {
     // so each animation frame only paints the small moving signals.
     let ratio = 1;
     let lastDraw = -Infinity;
+    let frameInterval = 30;
     let width = 0;
     let height = 0;
+    let stripDocumentTop = Infinity;
+    let assemblyMeasured = false;
+    let assemblyOrigin = { left: 0, top: 0 };
+    let assemblySlots: { left: number; top: number; height: number }[] = [];
     // Every lane and signal lies below 55% of the backdrop, so the animated canvas only covers
     // that band: about a third of the pixels to paint and upload each frame.
     let offset = 0;
@@ -54,20 +59,25 @@ export function SignalNetwork() {
     const render = (stamp: number) => {
       frame = 0;
       // Signals drift slowly, so ~30 frames per second looks identical and halves the paint work.
-      if (!motion.matches && stamp - lastDraw < 30) { schedule(); return; }
+      if (!motion.matches && stamp - lastDraw < frameInterval) { schedule(); return; }
       lastDraw = stamp;
       context.setTransform(1, 0, 0, 1, 0, 0);
       context.clearRect(0, 0, element.width, element.height);
       context.setTransform(ratio, 0, 0, ratio, 0, -offset * ratio);
       const time = motion.matches ? 0 : stamp / 1000;
-      // One batch of layout reads per frame, before any drawing or style writes.
-      const stripTop = strip?.getBoundingClientRect().top ?? height * 2;
+      // Scroll frames use cached geometry; repeated layout reads here used to interrupt video decode.
+      const stripTop = strip ? stripDocumentTop - window.scrollY : height * 2;
       // Assembly only moves forward: scrolling back up keeps the strip complete (no reverse flight).
       const measured = getProtocolAssembly(stripTop, height, motion.matches);
       const assembly = window.scrollY < height * 0.25 ? measured : Math.max(measured, lastAssembly);
       const assembling = assembly > 0 && assembly < 1;
-      const bounds = assembling ? lanesLayer.getBoundingClientRect() : null;
-      const itemRects = assembling && items ? Array.from(items, (item) => item.getBoundingClientRect()) : [];
+      if (assembling && !assemblyMeasured) {
+        const bounds = lanesLayer.getBoundingClientRect();
+        assemblyOrigin = { left: bounds.left, top: bounds.top };
+        assemblySlots = items ? Array.from(items, (item) => { const rect = item.getBoundingClientRect(); return { left: rect.left, top: rect.top, height: rect.height }; }) : [];
+        assemblyMeasured = true;
+      } else if (!assembling) assemblyMeasured = false;
+      const itemRects = assembling ? assemblySlots : [];
       if (strip && assembly !== lastAssembly) {
         lastAssembly = assembly;
         strip.style.setProperty("--protocol-assembly", `${assembly}`);
@@ -111,7 +121,7 @@ export function SignalNetwork() {
       });
       if (images && items && (assembling || (assembly === 1 && flying))) {
         flying = assembling;
-        const backdrop = bounds ?? lanesLayer.getBoundingClientRect();
+        const backdrop = assemblyOrigin;
         const eased = assembly * assembly * (3 - 2 * assembly);
         images.forEach((img, i) => {
           if (!assembling) { img.style.transform = ""; return; }
@@ -162,6 +172,9 @@ export function SignalNetwork() {
     const resize = () => {
       width = lanesLayer.clientWidth; height = lanesLayer.clientHeight;
       offset = height - element.clientHeight;
+      frameInterval = window.matchMedia("(max-width: 767px)").matches ? 42 : 30;
+      stripDocumentTop = strip ? strip.getBoundingClientRect().top + window.scrollY : Infinity;
+      assemblyMeasured = false;
       // The moving signals are tiny and soft, so they do not need full Retina resolution.
       ratio = Math.min(window.devicePixelRatio, 1.25);
       element.width = width * ratio; element.height = element.clientHeight * ratio;

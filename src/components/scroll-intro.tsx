@@ -5,10 +5,14 @@ import { NarratedWalletVideo } from "@/components/narrated-wallet-video";
 import heroMp4 from "@/assets/hero-connected-voice.mp4.asset.json";
 import heroWebm from "@/assets/hero-connected-voice.webm.asset.json";
 import heroPoster from "@/assets/hero-connected-voice-poster.jpg.asset.json";
+import heroMobileMp4 from "@/assets/hero-connected-voice-mobile.mp4.asset.json";
+import heroMobileWebm from "@/assets/hero-connected-voice-mobile.webm.asset.json";
 import recordingTiming from "@/lib/recording-timing.json";
 const NARRATED_RECORDING = {
   mp4: heroMp4.url,
   webm: heroWebm.url,
+  mobileMp4: heroMobileMp4.url,
+  mobileWebm: heroMobileWebm.url,
   poster: heroPoster.url,
   endingStart: recordingTiming.hero.endingStart,
 } as const;

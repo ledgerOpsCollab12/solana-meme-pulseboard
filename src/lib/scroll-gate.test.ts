@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isFreshWheel, isGateReleased } from "./scroll-gate";
+import { getNextJourneyStage, isFreshWheel, isGateReleased, isJourneyEntry, isNewScrollGesture } from "./scroll-gate";
 
 describe("scroll gate", () => {
   it("holds while the reaching gesture's momentum keeps arriving", () => {
@@ -13,6 +13,31 @@ describe("scroll gate", () => {
   });
   it("releases once the gesture has ended so a new scroll can pass", () => {
     expect(isGateReleased(1000, 0, 700, false)).toBe(true);
+  });
+});
+
+describe("deliberate continuation", () => {
+  it("does not release during the gesture that reached the stage", () => {
+    expect(isNewScrollGesture(1100, 1000, 1000)).toBe(false);
+  });
+  it("releases on the first input of a new gesture after a quiet pause", () => {
+    expect(isNewScrollGesture(1300, 1000, 1000)).toBe(true);
+  });
+});
+
+describe("shared four-stage progression", () => {
+  it("stops a strong downward gesture on the next slide", () => {
+    expect(getNextJourneyStage(3, 0)).toBe(1);
+  });
+  it("stops a strong upward gesture on the previous slide", () => {
+    expect(getNextJourneyStage(0, 3)).toBe(2);
+  });
+  it("keeps the current slide when the threshold has not changed", () => {
+    expect(getNextJourneyStage(2, 2)).toBe(2);
+  });
+  it("does not repeat the entry hold for sub-pixel centering on mobile", () => {
+    expect(isJourneyEntry(-0.2, 1800)).toBe(false);
+    expect(isJourneyEntry(-20, 0)).toBe(true);
   });
 });
 

@@ -3,7 +3,7 @@ import { Maximize, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react
 import { Button } from "@/components/ui/button";
 import { isRecordedVideoEnding, shouldPlayRecordedVideo } from "@/lib/recorded-video-playback";
 
-type Recording = { mp4: string; webm: string; poster: string; endingStart: number };
+type Recording = { mp4: string; webm: string; mobileMp4?: string; mobileWebm?: string; poster: string; endingStart: number };
 
 export function NarratedWalletVideo({ recording }: { recording: Recording }) {
   const host = useRef<HTMLDivElement>(null);
@@ -63,7 +63,9 @@ export function NarratedWalletVideo({ recording }: { recording: Recording }) {
     const player = video.current;
     if (!player) return;
     setTime(player.currentTime);
-    host.current?.closest(".holo-sticky")?.querySelector(".persistent-live-dock")?.setAttribute("data-tour-complete", String(isRecordedVideoEnding(player.currentTime, recording.endingStart)));
+    const dock = host.current?.closest(".holo-sticky")?.querySelector(".persistent-live-dock");
+    const complete = String(isRecordedVideoEnding(player.currentTime, recording.endingStart));
+    if (dock?.getAttribute("data-tour-complete") !== complete) dock?.setAttribute("data-tour-complete", complete);
   };
   const togglePlay = () => {
     const player = video.current;
@@ -92,6 +94,8 @@ export function NarratedWalletVideo({ recording }: { recording: Recording }) {
         if (player.videoHeight > 0) host.current?.style.setProperty("--recording-aspect", String(player.videoWidth / player.videoHeight));
       }} onPlay={() => setPaused(false)}
       onPause={() => setPaused(true)} onVolumeChange={() => setMuted(video.current?.muted ?? true)} onEnded={updateTime}>
+      {recording.mobileWebm ? <source src={recording.mobileWebm} type="video/webm" media="(max-width: 767px)" /> : null}
+      {recording.mobileMp4 ? <source src={recording.mobileMp4} type="video/mp4" media="(max-width: 767px)" /> : null}
       <source src={recording.webm} type="video/webm" />
       <source src={recording.mp4} type="video/mp4" />
     </video>
