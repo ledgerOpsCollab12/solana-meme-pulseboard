@@ -1921,9 +1921,6 @@ body { overflow-x: clip; }
 .pb-title-lockup > .rastroz-mark { margin-top:0 !important; }
 @media(min-width:768px) { .landing-main .site-nav { grid-template-columns:minmax(max-content,1fr) auto minmax(0,1fr); column-gap:16px; } .landing-main .site-nav .site-nav-actions { flex-wrap:nowrap; } }
 @media(min-width:768px) and (max-width:1399px) { .landing-main .site-nav .site-nav-actions { padding:6px; gap:6px; } .landing-main .site-nav .site-nav-actions a { font-size:12px; padding-inline:10px; } .landing-main .site-nav .site-nav-actions .tracker-access { gap:6px; } .landing-main .site-nav .site-brand .rastroz-logo { --logo-height:28px; } }
-.landing-main .site-nav .site-brand { display:inline-flex; align-items:center; padding:6px 8px; border-radius:4px; background:var(--brand-ink); }
-.landing-main .site-nav .site-brand .rastroz-logo { color:var(--background); }
-@media(max-width:767px) { .landing-main .site-nav .site-brand { padding:4px 5px; } }
 @media(min-width:768px) and (max-width:1100px) {
   .landing-main .site-nav { grid-template-columns:1fr; row-gap:10px; }
   .landing-main .site-nav .site-brand { grid-column:1; }
