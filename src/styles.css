@@ -1819,6 +1819,7 @@ body { overflow-x: clip; }
 .rastroz-logo { --logo-height:32px; display:inline-flex; align-items:center; color:var(--brand-ink); line-height:1; white-space:nowrap; }
 .rastroz-logo .rastroz-wordmark { display:block; flex:none; width:calc(var(--logo-height) * 4.5206); height:var(--logo-height); }
 .site-brand { flex:none; color:var(--brand-ink); }
+.site-brand .site-brand-mobile { display:none; }
 .site-brand .rastroz-logo { --logo-height:34px; }
 .content-brand .rastroz-logo { --logo-height:32px; }
 .content-brand .rastroz-wordmark { color:var(--brand-ink); }
@@ -1877,7 +1878,8 @@ body { overflow-x: clip; }
  .pb-heading { padding-right:24px; }.pb-heading h2 { font-size:30px; }.pb-title-lockup { gap:14px; }.pb-title-lockup > .rastroz-mark { width:54px; height:54px; }.pb-problems { padding-left:26px; }.pb-compare-label { font-size:22px; }.pb-compare-block > p:last-child,.pb-desc { font-size:17px; }
 }
 @media(max-width:767px) {
- .site-nav-bar { grid-template-columns:minmax(112px,auto) minmax(0,1fr) 40px; gap:6px; }.site-brand { grid-column:1; grid-row:1; }.site-brand .rastroz-logo { --logo-height:24px; }.site-nav-quick { grid-row:1; }.site-nav-toggle { grid-row:1; }
+ .site-nav-bar { grid-template-columns:40px minmax(0,1fr) 40px; gap:6px; }.site-brand { grid-column:1; grid-row:1; }.site-brand .rastroz-logo { --logo-height:24px; }.site-nav-quick { grid-row:1; min-width:0; }.site-nav-toggle { grid-row:1; }
+ .site-brand-full { display:none; }.site-brand .site-brand-mobile { display:inline-grid; width:36px; height:36px; border-radius:7px; }
  .landing-main .site-nav { gap:0; }.content-brand .rastroz-logo { --logo-height:26px; }
  .pb-main { grid-template-columns:1fr; grid-template-rows:auto auto; align-content:center; gap:24px; }.pb-heading { border:0; padding:0; justify-content:flex-start; }.pb-heading h2 { font-size:28px; line-height:1.16; margin:0; }.pb-title-lockup { gap:14px; }.pb-title-lockup > .rastroz-mark { width:44px; height:44px; margin-top:4px; }.pb-problems { padding:12px 0 0; }.pb-problems .up-eyebrow { margin-bottom:12px; }.pb-compare { gap:14px; }.pb-compare-label { font-size:17px; }.pb-compare-block > p:last-child,.pb-desc { font-size:14px; line-height:1.55; }.pb-tabs { gap:12px; margin-bottom:6px; }.pb-tabs > button { gap:8px; }.pb-tab-index svg { width:15px; height:15px; }.pb-tabs > button strong { font-size:10px; }
 }

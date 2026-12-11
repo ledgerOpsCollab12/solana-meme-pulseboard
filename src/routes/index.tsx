@@ -87,7 +87,7 @@ function Index() {
       <div ref={navSentinel} className="site-nav-sentinel" aria-hidden="true" />
       <nav className="site-nav" aria-label="Main navigation" data-open={menuOpen} data-stuck={navStuck}>
         <div className="site-nav-bar">
-          <a href="#" className="site-brand" aria-label="Rastroz home"><RastrozLogo /></a>
+          <a href="#" className="site-brand" aria-label="Rastroz home"><span className="site-brand-full"><RastrozLogo /></span><RastrozFaviconMark className="site-brand-mobile" /></a>
           <Button asChild className="nav-tracker site-nav-quick"><a href={PROGRAM_URL} target="_blank" rel="noopener noreferrer">Open the live tracker <ArrowUpRight /></a></Button>
           <Button type="button" variant="outline" size="icon" className="site-nav-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="site-nav-actions" onClick={() => setMenuOpen(o => !o)}>{menuOpen ? <X /> : <Menu />}</Button>
         </div>

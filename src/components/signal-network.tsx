@@ -37,6 +37,7 @@ export function SignalNetwork() {
     const items = strip?.querySelectorAll<HTMLElement>(".marquee-item");
     const images = strip ? Array.from(strip.querySelectorAll<HTMLImageElement>(".marquee-item img")) : null;
     let frozenTime = 0;
+    let roadTimeOffset = 0;
     let flying = false;
     // Logos are pre-clipped into rounded sprites once, instead of clipping every frame.
     const sprites: (HTMLCanvasElement | null)[] = PROTOCOLS.map(() => null);
@@ -67,14 +68,14 @@ export function SignalNetwork() {
       const time = motion.matches ? 0 : stamp / 1000;
       // Scroll frames use cached geometry; repeated layout reads here used to interrupt video decode.
       const stripTop = strip ? stripDocumentTop - window.scrollY : height * 2;
-      // Assembly only moves forward: scrolling back up keeps the strip complete (no reverse flight).
-      const measured = getProtocolAssembly(stripTop, height, motion.matches);
-      const assembly = window.scrollY < height * 0.25 ? measured : Math.max(measured, lastAssembly);
+      // The same scroll position drives both directions: icons leave the strip on upward return.
+      const assembly = getProtocolAssembly(stripTop, height, motion.matches);
+      if (assembly === 0 && lastAssembly > 0) roadTimeOffset = time - frozenTime;
       const assembling = assembly > 0 && assembly < 1;
       if (assembling && !assemblyMeasured) {
         const bounds = lanesLayer.getBoundingClientRect();
         assemblyOrigin = { left: bounds.left, top: bounds.top };
-        assemblySlots = items ? Array.from(items, (item) => { const rect = item.getBoundingClientRect(); return { left: rect.left, top: rect.top, height: rect.height }; }) : [];
+        assemblySlots = items ? Array.from(items, (item) => { const rect = item.getBoundingClientRect(); return { left: rect.left, top: rect.top + window.scrollY, height: rect.height }; }) : [];
         assemblyMeasured = true;
       } else if (!assembling) assemblyMeasured = false;
       const itemRects = assembling ? assemblySlots : [];
@@ -103,8 +104,8 @@ export function SignalNetwork() {
       });
       // Protocol marks ride the road (60% larger) until the strip arrives; then the strip's own
       // images take off from each mark's road position and settle straight into their slots.
-      if (assembly <= 0) frozenTime = time;
-      const roadTime = assembly > 0 ? frozenTime : time;
+      if (assembly <= 0) frozenTime = time - roadTimeOffset;
+      const roadTime = frozenTime;
       const roadMarks = getRoadProtocolMarks(roadTime, width, height);
       const roadPoint = (i: number) => {
         const mark = roadMarks[i];
@@ -119,7 +120,7 @@ export function SignalNetwork() {
         context.globalAlpha = opacity;
         context.drawImage(image, point.x - size / 2, point.y - size / 2, size, size);
       });
-      if (images && items && (assembling || (assembly === 1 && flying))) {
+      if (images && items && (assembling || flying)) {
         flying = assembling;
         const backdrop = assemblyOrigin;
         const eased = assembly * assembly * (3 - 2 * assembly);
@@ -128,7 +129,7 @@ export function SignalNetwork() {
           const slot = itemRects[i];
           if (!slot || i >= PROTOCOLS.length) return;
           const { point, size } = roadPoint(i);
-          const cx = slot.left + 20, cy = slot.top + slot.height / 2;
+          const cx = slot.left + 20, cy = slot.top - window.scrollY + slot.height / 2;
           const dx = (backdrop.left + point.x - cx) * (1 - eased);
           const dy = (backdrop.top + point.y - cy) * (1 - eased);
           const scale = (size / 40) * (1 - eased) + eased;

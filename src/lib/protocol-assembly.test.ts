@@ -14,6 +14,12 @@ describe("road icons join the protocol strip on arrival", () => {
   it("shows the assembled strip without movement when motion is reduced", () => {
     expect(getProtocolAssembly(1000, 800, true)).toBe(1);
   });
+  it("returns icons from the strip to the road at the same stops when scrolling up", () => {
+    const descending = [1000, 620, 480].map((top) => getProtocolAssembly(top, 800));
+    const ascending = [480, 620, 1000].map((top) => getProtocolAssembly(top, 800));
+    expect(descending).toEqual([0, .5, 1]);
+    expect(ascending).toEqual([1, .5, 0]);
+  });
 });
 
 describe("road protocol marks", () => {
