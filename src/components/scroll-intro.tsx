@@ -23,6 +23,7 @@ import { ProtocolMarquee } from "@/components/protocol-marquee";
 import { getOpeningProgress } from "@/lib/opening-progress";
 import { createIntroAnimationDriver } from "@/lib/intro-animation-driver";
 import { getProductFocus } from "@/lib/product-focus";
+import { IntroBrand } from "@/components/intro-brand";
 
 export function ScrollIntro() {
   const intro = useRef<HTMLElement>(null);
@@ -176,6 +177,7 @@ export function ScrollIntro() {
       <div className="horizon-backdrop"><SignalNetwork /></div>
       <section ref={intro} className="scroll-intro holo-intro panoramic-intro horizon-intro optical-product-intro editorial-product-intro" aria-labelledby="intro-title">
         <div className="holo-sticky">
+          <IntroBrand />
           <div className="horizon-livestream"><i aria-hidden="true" /> Livestream from Solana blockchain</div>
           <div className="intro-title-layer">
             <h1 id="intro-title" className="intro-headline" aria-label="Track the most profitable wallets in memecoin trading.">

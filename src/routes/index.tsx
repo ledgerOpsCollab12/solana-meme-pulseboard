@@ -7,7 +7,7 @@ import { ProblemBillboard } from "@/components/problem-billboard";
 import { EditorialSolutions } from "@/components/editorial-solutions";
 import { ScrollIntro } from "@/components/scroll-intro";
 import { Button } from "@/components/ui/button";
-import { RastrozLogo, RastrozMark } from "@/components/rastroz-brand";
+import { RastrozFaviconMark, RastrozLogo } from "@/components/rastroz-brand";
 
 import { SiteFooter } from "@/components/site-footer";
 import { UpcomingPage } from "@/components/upcoming/upcoming-page";
@@ -64,7 +64,7 @@ const PROBLEMS = [
 ];
 
 function OriginalCtaStrip({ idx, title, text, href = PROGRAM_URL, label = "Open the live tracker", external = true }: { idx: string; title: string; text: string; href?: string; label?: string; external?: boolean }) {
-  return <aside className="ef-card ef-strip">{idx === "CTA/05" ? <RastrozMark className="cta-brand-mark" /> : <span className="ef-strip-idx">{idx}</span>}<div><h3>{title}</h3><p>{text}</p></div><Button asChild className="ef-btn"><a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{label} <ArrowUpRight /></a></Button></aside>;
+  return <aside className="ef-card ef-strip">{idx === "CTA/05" ? <RastrozFaviconMark className="cta-brand-mark" /> : <span className="ef-strip-idx">{idx}</span>}<div><h3>{title}</h3><p>{text}</p></div><Button asChild className="ef-btn"><a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{label} <ArrowUpRight /></a></Button></aside>;
 }
 
 function Index() {
