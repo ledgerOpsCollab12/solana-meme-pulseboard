@@ -6,7 +6,7 @@ import { PROGRAM_URL } from "@/lib/request-schema";
 
 export function SiteFooter() {
   return <footer role="contentinfo" className="ecosystem-footer" aria-label="Rastroz footer">
-    <div className="footer-brand"><Link to="/" aria-label="Rastroz home"><RastrozLogo badge={false} /></Link><span className="footer-signature">ONCHAIN INTELLIGENCE. OPEN POSSIBILITIES.</span></div>
+    <div className="footer-brand"><Link to="/" aria-label="Rastroz home"><RastrozLogo /></Link><span className="footer-signature">ONCHAIN INTELLIGENCE. OPEN POSSIBILITIES.</span></div>
     <nav className="footer-columns" aria-label="Footer navigation">
       <div><h2>Explore</h2><a href={PROGRAM_URL} target="_blank" rel="noopener noreferrer">Live tracker <ArrowUpRight /></a><Link to="/upcoming">Upcoming features</Link><ul className="footer-subitems"><li>Wallet predictability</li><li>Copy trading</li></ul></div>
       <div><h2>Build</h2><Link to="/api">Blockchain data on your terms</Link><ul className="footer-subitems"><li>Data API</li><li>Simple queries</li><li>Custom solutions</li><li>Collaborations</li></ul></div>
