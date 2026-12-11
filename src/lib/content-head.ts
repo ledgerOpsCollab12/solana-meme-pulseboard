@@ -1,5 +1,5 @@
 export function contentHead(title: string, description: string) {
-  const fullTitle = `${title} — WhaleWatch`;
+  const fullTitle = `${title} — Rastroz`;
   return { meta: [
     { title: fullTitle },
     { name: "description", content: description },

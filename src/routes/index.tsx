@@ -7,6 +7,7 @@ import { ProblemBillboard } from "@/components/problem-billboard";
 import { EditorialSolutions } from "@/components/editorial-solutions";
 import { ScrollIntro } from "@/components/scroll-intro";
 import { Button } from "@/components/ui/button";
+import { RastrozLogo, RastrozMark } from "@/components/rastroz-brand";
 
 import { SiteFooter } from "@/components/site-footer";
 import { UpcomingPage } from "@/components/upcoming/upcoming-page";
@@ -18,9 +19,9 @@ import tokensVideo from "@/assets/tokens-connected-voice.mp4.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "WhaleWatch — Track the most profitable wallets in memecoin trading" },
-      { name: "description", content: "A leaderboard of the highest-PnL wallets isn’t enough. WhaleWatch gives you insights and tools to segment wallets by consistency and behavior, so you can build a realistic strategy — free." },
-      { property: "og:title", content: "WhaleWatch — Track the most profitable wallets in memecoin trading" },
+      { title: "Rastroz — Memecoin wallet tracker" },
+      { name: "description", content: "A leaderboard of the highest-PnL wallets isn’t enough. Rastroz gives you insights and tools to segment wallets by consistency and behavior, so you can build a realistic strategy — free." },
+      { property: "og:title", content: "Rastroz — Memecoin wallet tracker" },
       { property: "og:description", content: "Most top wallets aren’t consistent, are bots you can’t keep up with, or fake volume. Get insights and tools to build a realistic strategy with limited resources." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -56,14 +57,14 @@ const PROBLEMS = [
   },
   {
     n: "04",
-    left: <>Existing wallet trackers <em>lack memecoin logic.</em></>,
+    left: <>Other trackers say it.<br/><em>We pull every trade straight from the chain.</em></>,
     short: "differentiators from other wallet trackers",
     description: "Solana wallet trackers already exist, but none have the logic to track memecoin wallets correctly. Ours is the first tool designed specifically for this market.",
   },
 ];
 
 function OriginalCtaStrip({ idx, title, text, href = PROGRAM_URL, label = "Open the live tracker", external = true }: { idx: string; title: string; text: string; href?: string; label?: string; external?: boolean }) {
-  return <aside className="ef-card ef-strip"><span className="ef-strip-idx">{idx}</span><div><h3>{title}</h3><p>{text}</p></div><Button asChild className="ef-btn"><a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{label} <ArrowUpRight /></a></Button></aside>;
+  return <aside className="ef-card ef-strip">{idx === "CTA/05" ? <RastrozMark className="cta-brand-mark" /> : <span className="ef-strip-idx">{idx}</span>}<div><h3>{title}</h3><p>{text}</p></div><Button asChild className="ef-btn"><a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{label} <ArrowUpRight /></a></Button></aside>;
 }
 
 function Index() {
@@ -86,6 +87,7 @@ function Index() {
       <div ref={navSentinel} className="site-nav-sentinel" aria-hidden="true" />
       <nav className="site-nav" aria-label="Main navigation" data-open={menuOpen} data-stuck={navStuck}>
         <div className="site-nav-bar">
+          <a href="#" className="site-brand" aria-label="Rastroz home"><RastrozLogo /></a>
           <Button asChild className="nav-tracker site-nav-quick"><a href={PROGRAM_URL} target="_blank" rel="noopener noreferrer">Open the live tracker <ArrowUpRight /></a></Button>
           <Button type="button" variant="outline" size="icon" className="site-nav-toggle" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="site-nav-actions" onClick={() => setMenuOpen(o => !o)}>{menuOpen ? <X /> : <Menu />}</Button>
         </div>

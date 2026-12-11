@@ -186,7 +186,7 @@ export function ScrollIntro() {
             </h1>
           </div>
           <div className="holo-product optical-product">
-            <div className="holo-heading"><span>WHALEWATCH / WALLET INTELLIGENCE</span><span className="product-live"><i /> SOLANA · LIVE · FREE</span></div>
+            <div className="holo-heading"><span>RASTROZ / WALLET INTELLIGENCE</span><span className="product-live"><i /> SOLANA · LIVE · FREE</span></div>
             <div className="holo-composition integrated-composition optical-composition">
               <div className="holo-copy">
                 <span className="ef-tag"><b>BEYOND THE LEADERBOARD</b></span>
@@ -198,7 +198,7 @@ export function ScrollIntro() {
                   </ul>
                 </div>
               </div>
-              <div className="holo-video integrated-interface" aria-label="WhaleWatch narrated product presentation">
+              <div className="holo-video integrated-interface" aria-label="Rastroz narrated product presentation">
                 <NarratedWalletVideo recording={NARRATED_RECORDING} />
               </div>
             </div>

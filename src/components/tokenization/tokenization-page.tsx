@@ -1,6 +1,7 @@
+import { RastrozLogo } from "@/components/rastroz-brand";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowRight, ArrowUpRight, Building2, Boxes, Gem, Truck, Store, TrendingUp, Scale, LockKeyhole, ChartNoAxesCombined, Network, FileCheck2, ShieldCheck, Database, Fingerprint, Check, Users, Landmark, Wallet, Coins, CirclePause, Code2, Waves } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Building2, Boxes, Gem, Truck, Store, TrendingUp, Scale, LockKeyhole, ChartNoAxesCombined, Network, FileCheck2, ShieldCheck, Database, Fingerprint, Check, Users, Landmark, Wallet, Coins, CirclePause, Code2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { RequestForm } from "@/components/request-form";
@@ -48,7 +49,7 @@ export function TokenizationPage() {
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   const results = tokenizationEconomics();
   return <main className="tk-page">
-    <header className="content-header up-header"><Link to="/" className="content-brand"><Waves/>WhaleWatch</Link><Button asChild variant="outline"><a href={PROGRAM_URL} target="_blank" rel="noopener noreferrer">Live tracker <ArrowUpRight/></a></Button></header>
+    <header className="content-header up-header"><Link to="/" className="content-brand"><RastrozLogo /></Link><Button asChild variant="outline"><a href={PROGRAM_URL} target="_blank" rel="noopener noreferrer">Live tracker <ArrowUpRight/></a></Button></header>
     <section className="tk-hero"><div className="tk-hero-copy"><span className="tk-tag">ECOSYSTEM · TOKENIZATION</span><h1>Turn real assets<br/>into capital.<br/><em>Without selling them.</em></h1><p>We tokenize real-world assets end to end: the legal structure that makes each token a real right, the on-chain backing that proves the asset exists, the business model that makes it profitable, and the market that buys it.</p><div className="tk-hero-actions"><Button size="lg" onClick={() => setOpen(true)}>Discuss your project <ArrowUpRight/></Button><Button variant="ghost" onClick={() => scrollTo("four-pillars")}>See how it works <ArrowDown/></Button></div></div></section>
     <section className="tk-assets"><h2>If it has demonstrable value, it can be tokenized.</h2><div>{[{icon:Building2,label:"Real estate"},{icon:Boxes,label:"Business inventory"},{icon:Gem,label:"Collectibles"},{icon:Truck,label:"Vehicles & equipment"},{icon:Store,label:"Operating businesses"},{icon:TrendingUp,label:"Revenue-generating assets"}].map(({icon:Icon,label}) => <span key={label}><Icon/>{label}</span>)}</div></section>
     <section className="up-section tk-shift"><p className="up-eyebrow">THE SHIFT</p><h2>Tokenization isn't an experiment anymore.<br/><span>It's a financing tool.</span></h2><div className="tk-stats"><article><strong>$16 trillion</strong><p>Projected size of the tokenized asset market by 2030.</p><small>Boston Consulting Group · 2022 projection, not a current market valuation.</small></article><article><strong>$18 million</strong><p>Raised by the St. Regis Aspen Resort by tokenizing an 18.9% interest in the hotel.</p><small>Historical case study · fractional economic rights, not a sale of the entire property.</small></article></div></section>

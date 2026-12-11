@@ -32,3 +32,5 @@
 - Keep a checked recording-timing manifest beside the playback helpers and use its hero ending timestamp; render timing and CTA handoff must remain synchronized when caption holds extend a recording.
 - Pinned four-stage sections step through one shared stepper (src/lib/stage-scroll.ts) that intercepts wheel/touch and glides one stop per gesture; never snap the page back after native scrolling, which visibly shakes.
 - Decorative covers attached to the sticky menu must render only while it is pinned (data-stuck), or they paint over the first video as the menu scrolls up.
+
+- Share the browser-safe vector brand component across navigation, slide title lockups, CTA and editorial headers; keep the matching favicon static so identity stays consistent without image loading or layout shifts.

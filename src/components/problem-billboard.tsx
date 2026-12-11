@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowRightLeft, Wallet, Box, ChartNoAxesCombined, Bot, Layers, Crosshair } from "lucide-react";
+import { RastrozMark } from "@/components/rastroz-brand";
 import { Button } from "@/components/ui/button";
 import { getBillboardOffset, getBillboardStage } from "@/lib/billboard-progress";
 import { registerStageSection } from "@/lib/stage-scroll";
@@ -15,6 +16,15 @@ type Problem = {
   description?: ReactNode;
   compare?: { label: string; text: string; tone: "muted" | "accent" }[];
 };
+
+const problemIcons = [Crosshair, ChartNoAxesCombined, Bot, Layers];
+function ProblemHeading({ index, children }: { index: number; children: ReactNode }) {
+  const Icon = problemIcons[index] ?? Layers;
+  return <div className="pb-identity">
+    <div className="pb-tech-frame" aria-hidden="true"><svg viewBox="0 0 340 104" preserveAspectRatio="none"><path d="M4 102V24L26 4H320Q336 4 336 22V82" /></svg><div className="pb-tech-icons">{index === 0 ? <><ArrowRightLeft /><Wallet /><Box /></> : <Icon />}</div></div>
+    <div className="pb-title-lockup"><RastrozMark /><h2>{children}</h2></div>
+  </div>;
+}
 
 export function ProblemBillboard({ problems }: { problems: Problem[] }) {
   const section = useRef<HTMLElement>(null);
@@ -73,7 +83,7 @@ export function ProblemBillboard({ problems }: { problems: Problem[] }) {
         <div className={"pb-main" + (wide ? " pb-main--wide" : "")}>
           {!reduced && !wide ? (
             <div className={"pb-heading" + (!reduced && current?.big ? " pb-heading--big" : "")}>
-              {reduced ? null : <h2 key={active}>{current?.left}</h2>}
+              {reduced ? null : <ProblemHeading key={active} index={active}>{current?.left}</ProblemHeading>}
               {reduced || !current?.subtitle ? null : <p>{current.subtitle}</p>}
             </div>
           ) : null}
@@ -81,7 +91,7 @@ export function ProblemBillboard({ problems }: { problems: Problem[] }) {
             {problems.map((problem, index) => (
               <article key={problem.n} hidden={!reduced && index !== active}>
                 <p className="up-eyebrow">{problem.n} / 04</p>
-                {reduced && problem.left ? <h2 className="pb-static-title">{problem.left}</h2> : null}
+                {reduced && problem.left ? <ProblemHeading index={index}>{problem.left}</ProblemHeading> : null}
                 {reduced && problem.subtitle ? <p className="pb-static-subtitle">{problem.subtitle}</p> : null}
                 {problem.title ? <h3>{problem.title}</h3> : null}
                 {problem.lead ? <p className="pb-lead">{problem.lead}</p> : null}
@@ -101,11 +111,13 @@ export function ProblemBillboard({ problems }: { problems: Problem[] }) {
           </div>
         </div>
         <nav className="pb-tabs" aria-label="Problems">
-          {problems.map((problem, index) => (
+          {problems.map((problem, index) => {
+            const Icon = problemIcons[index] ?? Layers;
+            return (
             <Button key={problem.n} variant="ghost" aria-current={index === active ? "step" : undefined} onClick={() => move(index)}>
-              <span>{problem.n}</span><strong>{problem.short}</strong>
+              <span className="pb-tab-index"><Icon aria-hidden="true" />{problem.n}</span><strong>{problem.short}</strong>
             </Button>
-          ))}
+          ); })}
         </nav>
         <div className="pb-foot"><span>FOUR PROBLEMS · ONE AT A TIME</span><span>SCROLL TO CONTINUE <ArrowDown aria-hidden="true" /></span></div>
       </div>
