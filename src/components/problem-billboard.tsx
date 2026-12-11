@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowDown, ArrowRightLeft, Wallet, Box, ChartNoAxesCombined, Bot, Layers, Crosshair } from "lucide-react";
+import { ArrowDown, ChartNoAxesCombined, Bot, Layers, Crosshair } from "lucide-react";
 import { RastrozMark } from "@/components/rastroz-brand";
 import { Button } from "@/components/ui/button";
 import { getBillboardOffset, getBillboardStage } from "@/lib/billboard-progress";
@@ -18,10 +18,8 @@ type Problem = {
 };
 
 const problemIcons = [Crosshair, ChartNoAxesCombined, Bot, Layers];
-function ProblemHeading({ index, children }: { index: number; children: ReactNode }) {
-  const Icon = problemIcons[index] ?? Layers;
+function ProblemHeading({ children }: { children: ReactNode }) {
   return <div className="pb-identity">
-    <div className="pb-tech-frame" aria-hidden="true"><svg viewBox="0 0 340 104" preserveAspectRatio="none"><path d="M4 102V24L26 4H320Q336 4 336 22V82" /></svg><div className="pb-tech-icons">{index === 0 ? <><ArrowRightLeft /><Wallet /><Box /></> : <Icon />}</div></div>
     <div className="pb-title-lockup"><RastrozMark /><h2>{children}</h2></div>
   </div>;
 }
@@ -83,7 +81,7 @@ export function ProblemBillboard({ problems }: { problems: Problem[] }) {
         <div className={"pb-main" + (wide ? " pb-main--wide" : "")}>
           {!reduced && !wide ? (
             <div className={"pb-heading" + (!reduced && current?.big ? " pb-heading--big" : "")}>
-              {reduced ? null : <ProblemHeading key={active} index={active}>{current?.left}</ProblemHeading>}
+              {reduced ? null : <ProblemHeading key={active}>{current?.left}</ProblemHeading>}
               {reduced || !current?.subtitle ? null : <p>{current.subtitle}</p>}
             </div>
           ) : null}
@@ -91,7 +89,7 @@ export function ProblemBillboard({ problems }: { problems: Problem[] }) {
             {problems.map((problem, index) => (
               <article key={problem.n} hidden={!reduced && index !== active}>
                 <p className="up-eyebrow">{problem.n} / 04</p>
-                {reduced && problem.left ? <ProblemHeading index={index}>{problem.left}</ProblemHeading> : null}
+                {reduced && problem.left ? <ProblemHeading>{problem.left}</ProblemHeading> : null}
                 {reduced && problem.subtitle ? <p className="pb-static-subtitle">{problem.subtitle}</p> : null}
                 {problem.title ? <h3>{problem.title}</h3> : null}
                 {problem.lead ? <p className="pb-lead">{problem.lead}</p> : null}
