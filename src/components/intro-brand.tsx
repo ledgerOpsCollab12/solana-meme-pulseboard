@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import { ArrowRightLeft, Box, Wallet } from "lucide-react";
+import { TAGLINE_ICON_PATHS } from "@/lib/tagline-icons";
 import { RastrozLogo } from "@/components/rastroz-brand";
 
-const TAGLINE_ICONS = [ArrowRightLeft, Wallet, Box];
 import {
   BRAND_TAGLINES,
   BRAND_TAGLINE_INTERVAL_MS,
@@ -44,12 +43,12 @@ export function IntroBrand() {
     };
   }, []);
 
-  const PhraseIcon = TAGLINE_ICONS[phraseIndex] ?? ArrowRightLeft;
+  const icon = TAGLINE_ICON_PATHS[phraseIndex] ?? TAGLINE_ICON_PATHS[0];
   return (
     <div className="intro-brand-lockup">
       <div className="intro-brand-row">
         <RastrozLogo />
-        <span key={phraseIndex} className="intro-brand-symbol" aria-hidden="true"><PhraseIcon /></span>
+        <span key={phraseIndex} className="intro-brand-symbol" aria-hidden="true"><svg viewBox={icon.viewBox}>{icon.parts.map((part, i) => <path key={i} d={part.d} className={part.tone === "green" ? "tagline-icon-green" : "tagline-icon-blue"} />)}</svg></span>
       </div>
       <span className="intro-brand-tagline" aria-hidden="true">
         <span key={phraseIndex}>{BRAND_TAGLINES[phraseIndex]}</span>

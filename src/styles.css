@@ -1906,3 +1906,22 @@ body { overflow-x: clip; }
  .intro-brand-symbol { width:22px; height:22px; } .intro-brand-symbol svg { width:18px; height:18px; }
  .live-dock-brand { display:none; }
 }
+
+/* Dec 11: exact PDF tagline icons, offset tagline, nav brand inset with centered links. */
+:root { --brand-electric: #3B69B2; --brand-emerald: #067F74; }
+.intro-brand-symbol svg { width:100%; height:100%; stroke:none; }
+.tagline-icon-blue { fill:var(--brand-electric); }
+.tagline-icon-green { fill:var(--brand-emerald); }
+.intro-brand-tagline { padding-left:calc(var(--logo-height, 34px) * 1.25); }
+.intro-brand-lockup .intro-brand-tagline { --logo-height:34px; }
+.horizon-intro .intro-brand-lockup { left:max(12px, calc((100vw - 1280px) / 2 - 32px)); }
+@media(min-width:768px) {
+  .landing-main .site-nav { display:grid; grid-template-columns:1fr auto 1fr; padding-left:clamp(24px, 3vw, 48px); padding-right:clamp(24px, 3vw, 48px); }
+  .landing-main .site-nav .site-brand { grid-column:1; justify-self:start; }
+  .landing-main .site-nav .site-nav-actions { grid-column:2; margin:0; justify-self:center; }
+}
+@media(max-width:767px) { .intro-brand-lockup .intro-brand-tagline { --logo-height:24px; } }
+.pb-title-lockup { align-items:center; }
+.pb-title-lockup > .rastroz-mark { margin-top:0 !important; }
+@media(min-width:768px) { .landing-main .site-nav { grid-template-columns:minmax(max-content,1fr) auto minmax(0,1fr); column-gap:16px; } .landing-main .site-nav .site-nav-actions { flex-wrap:nowrap; } }
+@media(min-width:768px) and (max-width:1399px) { .landing-main .site-nav .site-nav-actions { padding:6px; gap:6px; } .landing-main .site-nav .site-nav-actions a { font-size:12px; padding-inline:10px; } .landing-main .site-nav .site-nav-actions .tracker-access { gap:6px; } .landing-main .site-nav .site-brand .rastroz-logo { --logo-height:28px; } }
