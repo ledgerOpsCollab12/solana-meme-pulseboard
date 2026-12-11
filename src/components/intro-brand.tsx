@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
-import { RastrozFaviconMark, RastrozLogo } from "@/components/rastroz-brand";
+import { ArrowRightLeft, Box, Wallet } from "lucide-react";
+import { RastrozLogo } from "@/components/rastroz-brand";
+
+const TAGLINE_ICONS = [ArrowRightLeft, Wallet, Box];
 import {
   BRAND_TAGLINES,
   BRAND_TAGLINE_INTERVAL_MS,
@@ -41,11 +44,12 @@ export function IntroBrand() {
     };
   }, []);
 
+  const PhraseIcon = TAGLINE_ICONS[phraseIndex] ?? ArrowRightLeft;
   return (
     <div className="intro-brand-lockup">
       <div className="intro-brand-row">
         <RastrozLogo />
-        <RastrozFaviconMark key={phraseIndex} className="intro-brand-symbol" />
+        <span key={phraseIndex} className="intro-brand-symbol" aria-hidden="true"><PhraseIcon /></span>
       </div>
       <span className="intro-brand-tagline" aria-hidden="true">
         <span key={phraseIndex}>{BRAND_TAGLINES[phraseIndex]}</span>

@@ -1888,3 +1888,22 @@ body { overflow-x: clip; }
 @media(prefers-reduced-motion:reduce) {
  .pb-problems .pb-identity { margin-bottom:24px; }.pb-problems .pb-identity h2 { font-size:32px; line-height:1.2; }.pb-problems .pb-identity em { color:var(--primary); font-style:normal; }
 }
+
+/* Badged wordmark: favicon badge replaces the R everywhere except the footer. */
+.rastroz-logo-badged { gap:calc(var(--logo-height) * .2); }
+.rastroz-logo-badged .rastroz-logo-badge { width:var(--logo-height); height:var(--logo-height); border-radius:calc(var(--logo-height) * .24); }
+.rastroz-logo-badged .rastroz-wordmark-letters { display:block; flex:none; height:var(--logo-height); width:calc(var(--logo-height) * 3.4317); }
+/* Opening: logo respects page margins; title left-aligned beside the badge in the logo's geometric type. */
+.horizon-intro .intro-brand-lockup { left:max(20px, calc((100vw - 1280px) / 2)); }
+.horizon-intro .horizon-livestream { right:max(20px, calc((100vw - 1280px) / 2)); }
+.intro-brand-symbol { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:8px; color:var(--brand-tech); background:transparent; }
+.intro-brand-symbol svg { width:24px; height:24px; stroke-width:2; }
+.intro-title-lockup { display:flex; align-items:flex-start; gap:clamp(14px, 2vw, 28px); max-width:100%; }
+.intro-title-mark { width:clamp(44px, 5.2vw, 76px); height:clamp(44px, 5.2vw, 76px); border-radius:clamp(10px, 1.2vw, 18px); margin-top:.12em; font-size:inherit; }
+.horizon-intro .intro-headline { font-family:"Outfit", var(--font-horizon); text-align:left; width:auto; letter-spacing:-.01em; }
+.horizon-intro .intro-title-lockup .intro-headline { margin:0; }
+.live-dock-brand { width:40px; height:40px; border-radius:9px; }
+@media(max-width:767px) {
+ .intro-brand-symbol { width:22px; height:22px; } .intro-brand-symbol svg { width:18px; height:18px; }
+ .live-dock-brand { display:none; }
+}

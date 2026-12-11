@@ -27,7 +27,19 @@ export function RastrozMark({ className = "" }: { className?: string }) {
   );
 }
 
-export function RastrozLogo() {
+export function RastrozLogo({ badge = true }: { badge?: boolean }) {
+  if (badge) {
+    return (
+      <span className="rastroz-logo rastroz-logo-badged" role="img" aria-label="Rastroz">
+        <RastrozFaviconMark className="rastroz-logo-badge" />
+        <svg className="rastroz-wordmark-letters" viewBox="130.4 160.067703 85.55 24.929657" fill="currentColor" aria-hidden="true">
+          {LETTER_PATHS.map((d, index) => (
+            <path key={index} d={d} />
+          ))}
+        </svg>
+      </span>
+    );
+  }
   return (
     <span className="rastroz-logo" role="img" aria-label="Rastroz">
       <svg

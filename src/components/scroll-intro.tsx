@@ -24,6 +24,7 @@ import { getOpeningProgress } from "@/lib/opening-progress";
 import { createIntroAnimationDriver } from "@/lib/intro-animation-driver";
 import { getProductFocus } from "@/lib/product-focus";
 import { IntroBrand } from "@/components/intro-brand";
+import { RastrozFaviconMark } from "@/components/rastroz-brand";
 
 export function ScrollIntro() {
   const intro = useRef<HTMLElement>(null);
@@ -180,12 +181,15 @@ export function ScrollIntro() {
           <IntroBrand />
           <div className="horizon-livestream"><i aria-hidden="true" /> Livestream from Solana blockchain</div>
           <div className="intro-title-layer">
+            <div className="intro-title-lockup">
+            <RastrozFaviconMark className="intro-title-mark" />
             <h1 id="intro-title" className="intro-headline" aria-label="Track the most profitable wallets in memecoin trading.">
               {["Track the most", "profitable wallets", "in memecoin trading."].map((line, index) => {
                 const content = line;
                 return index === 1 ? <em key={line} className="headline-line" aria-hidden="true">{content}</em> : <span key={line} className="headline-line" aria-hidden="true">{content}</span>;
               })}
             </h1>
+            </div>
           </div>
           <div className="holo-product optical-product">
             <div className="holo-heading"><span>RASTROZ / WALLET INTELLIGENCE</span><span className="product-live"><i /> SOLANA · LIVE · FREE</span></div>
@@ -207,7 +211,7 @@ export function ScrollIntro() {
           </div>
           <div className="intro-cta-slot" aria-hidden="true" />
           <div ref={cta} className="persistent-live-dock">
-            <div className="live-dock-copy"><span className="live-dock-index" aria-hidden="true"><i /></span><div><h3>The wallets are moving right now.</h3><p>Every second you read, top wallets are entering positions. Watch them live.</p></div></div>
+            <div className="live-dock-copy"><RastrozFaviconMark className="live-dock-brand" /><div><h3>The wallets are moving right now.</h3><p>Every second you read, top wallets are entering positions. Watch them live.</p></div></div>
             <Button type="button" size="lg" className="persistent-live-cta">See live movements <ArrowUpRight aria-hidden="true" /></Button>
           </div>
         </div>
